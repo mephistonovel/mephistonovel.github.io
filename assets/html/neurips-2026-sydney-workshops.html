@@ -1,0 +1,1166 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>NeurIPS Sydney Workshops</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: a printed conference program. Mono for times/rooms, one row per workshop that unfolds in place; topic hues carry meaning, teal marks a confirmed talk. */
+:root{
+  --bg:#f2f4f6; --surface:#ffffff; --surface-2:#e9eef2; --hover:#e9eef2;
+  --ink:#121c25; --muted:#55626e; --faint:#7f8b96; --line:#d6dde3;
+  --talk:#0d6468; --on-talk:#ffffff;
+  --slate:#43515e; --slate-soft:#e0e6eb;
+  --link:#0d5a8c; --warn:#8a4b00; --warn-soft:#fbefd9;
+  --on-c:#ffffff;
+  --c-causal:#5b3fc4; --c-causal-soft:#ebe6fb;
+  --c-bio:#237a4b; --c-bio-soft:#e0f1e7;
+  --c-tab:#8a5a2b; --c-tab-soft:#f3e9de;
+  --c-interp:#b8325f; --c-interp-soft:#f8e2ea;
+  --c-uq:#2160c4; --c-uq-soft:#e2ebfa;
+  --c-ts:#9a6700; --c-ts-soft:#f7ecd2;
+  --c-star:#121c25; --c-star-soft:#e0e6eb;
+  --font-ui:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+  --font-mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --font-display:"Bricolage Grotesque","IBM Plex Sans KR",system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0e141a; --surface:#151d25; --surface-2:#1c2630; --hover:#18222b;
+    --ink:#e4ebf1; --muted:#9aa8b4; --faint:#74828e; --line:#27333e;
+    --talk:#4fbfc3; --on-talk:#06272a;
+    --slate:#b7c3ce; --slate-soft:#25313c;
+    --link:#7cc0ee; --warn:#f2bf6b; --warn-soft:#352812;
+    --on-c:#0e141a;
+    --c-causal:#a993f7; --c-causal-soft:#262046;
+    --c-bio:#6fd39c; --c-bio-soft:#14301f;
+    --c-tab:#d8a26f; --c-tab-soft:#33261a;
+    --c-interp:#f283a8; --c-interp-soft:#3a1b27;
+    --c-uq:#82aaf5; --c-uq-soft:#182641;
+    --c-ts:#f0c050; --c-ts-soft:#342a12;
+    --c-star:#e4ebf1; --c-star-soft:#25313c;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0e141a; --surface:#151d25; --surface-2:#1c2630; --hover:#18222b;
+  --ink:#e4ebf1; --muted:#9aa8b4; --faint:#74828e; --line:#27333e;
+  --talk:#4fbfc3; --on-talk:#06272a;
+  --slate:#b7c3ce; --slate-soft:#25313c;
+  --link:#7cc0ee; --warn:#f2bf6b; --warn-soft:#352812;
+  --on-c:#0e141a;
+  --c-causal:#a993f7; --c-causal-soft:#262046;
+  --c-bio:#6fd39c; --c-bio-soft:#14301f;
+  --c-tab:#d8a26f; --c-tab-soft:#33261a;
+  --c-interp:#f283a8; --c-interp-soft:#3a1b27;
+  --c-uq:#82aaf5; --c-uq-soft:#182641;
+  --c-ts:#f0c050; --c-ts-soft:#342a12;
+  --c-star:#e4ebf1; --c-star-soft:#25313c;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-ui);font-size:15px;line-height:1.55;
+  padding-left:max(16px, env(safe-area-inset-left,0px));padding-right:max(16px, env(safe-area-inset-right,0px));padding-block:0 56px}
+.wrap{max-width:1060px;margin:0 auto}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--c-uq);outline-offset:2px;border-radius:4px}
+a{color:var(--link)}
+
+.mast{padding-block:30px 18px;border-bottom:1px solid var(--line)}
+.eyebrow{font-family:var(--font-mono);font-size:12px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+h1{font-family:var(--font-display);font-weight:700;font-size:clamp(30px,4.6vw,44px);line-height:1.05;margin:8px 0 12px;letter-spacing:-.015em;text-wrap:balance}
+.lede{max-width:70ch;color:var(--muted);margin:0}
+.stats{display:flex;flex-wrap:wrap;gap:6px 20px;margin-top:14px;font-family:var(--font-mono);font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.stats b{color:var(--ink);font-weight:500}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:14px;font-size:13px;color:var(--muted);align-items:center}
+.legend span.item{display:inline-flex;gap:6px;align-items:center}
+
+.rb{display:inline-flex;align-items:center;font-size:11.5px;font-weight:600;padding:0 7px;border-radius:4px;border:1px solid transparent;white-space:nowrap;line-height:1.6}
+.rb.T{background:var(--talk);color:var(--on-talk)}
+.rb.TU{border:1px dashed var(--talk);color:var(--talk)}
+.rb.P,.rb.M{background:var(--slate-soft);color:var(--slate)}
+.rb.O,.rb.L{border-color:var(--line);color:var(--muted)}
+.rb.A{border:1px dotted var(--muted);color:var(--muted)}
+.fl{font-size:11px;font-weight:500;color:var(--muted);border:1px solid var(--line);border-radius:4px;padding:0 5px;white-space:nowrap;line-height:1.6}
+.fl.remote{color:var(--warn);border-color:var(--warn)}
+
+.tabs{display:flex;gap:4px;margin-top:22px;border-bottom:1px solid var(--line)}
+.tab{appearance:none;background:none;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;padding:10px 14px;font-weight:600;color:var(--muted);cursor:pointer}
+.tab[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--ink)}
+.tab .n{font-family:var(--font-mono);font-weight:400;font-size:12px;margin-left:6px;color:var(--faint)}
+
+.filters{display:grid;gap:10px;padding-block:16px 4px}
+.frow{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px}
+.flabel{font-family:var(--font-mono);font-size:11.5px;text-transform:uppercase;letter-spacing:.08em;color:var(--faint);min-width:56px}
+.chip{appearance:none;font-size:13.5px;padding:4px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:6px;--c:var(--ink)}
+.chip .dot{width:8px;height:8px;border-radius:50%;background:var(--c);display:inline-block;flex:none}
+.chip[aria-pressed="true"]{background:var(--c);border-color:var(--c);color:var(--on-c)}
+.chip[aria-pressed="true"] .dot{background:var(--on-c)}
+.k-causal{--c:var(--c-causal);--cs:var(--c-causal-soft)}
+.k-bio{--c:var(--c-bio);--cs:var(--c-bio-soft)}
+.k-tab{--c:var(--c-tab);--cs:var(--c-tab-soft)}
+.k-interp{--c:var(--c-interp);--cs:var(--c-interp-soft)}
+.k-uq{--c:var(--c-uq);--cs:var(--c-uq-soft)}
+.k-ts{--c:var(--c-ts);--cs:var(--c-ts-soft)}
+.k-star{--c:var(--c-star);--cs:var(--c-star-soft)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--surface)}
+.seg button{appearance:none;border:0;background:none;padding:4px 12px;font-size:13.5px;cursor:pointer;color:var(--muted)}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.check{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;color:var(--muted);cursor:pointer}
+.check input{accent-color:var(--talk);width:15px;height:15px}
+.search{flex:1 1 240px;min-width:0;font:inherit;font-size:14px;padding:7px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink)}
+.search::placeholder{color:var(--faint)}
+.linkbtn{appearance:none;background:none;border:0;color:var(--link);cursor:pointer;font-size:13.5px;padding:4px 2px;text-decoration:underline;text-underline-offset:2px}
+.count{font-family:var(--font-mono);font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+
+.day{margin-top:26px}
+.day h2{font-family:var(--font-display);font-size:22px;font-weight:700;margin:0 0 6px;display:flex;align-items:baseline;gap:10px;letter-spacing:-.01em}
+.day h2 span{font-family:var(--font-mono);font-size:12px;color:var(--muted);font-weight:400;letter-spacing:0}
+.ws{border-top:1px solid var(--line)}
+.day .ws:last-child{border-bottom:1px solid var(--line)}
+.ws-head{appearance:none;width:100%;text-align:left;background:none;border:0;padding:14px 6px;cursor:pointer;display:grid;
+  grid-template-columns:128px minmax(0,1fr) 18px;grid-template-areas:"meta main caret";gap:4px 16px}
+.ws-head:hover{background:var(--hover)}
+.meta{grid-area:meta;font-family:var(--font-mono);font-size:12.5px;color:var(--muted);line-height:1.55;font-variant-numeric:tabular-nums}
+.meta .time{color:var(--ink);font-weight:500;display:block}
+.main{grid-area:main;min-width:0}
+.caret{grid-area:caret;color:var(--muted);transition:transform .15s ease;margin-top:3px;font-family:var(--font-mono)}
+.ws-head[aria-expanded="true"] .caret{transform:rotate(90deg)}
+.ws-title{font-weight:600;font-size:16px;line-height:1.38}
+.ws-short{font-family:var(--font-mono);font-size:12px;color:var(--muted);font-weight:400;margin-left:8px;white-space:nowrap}
+.tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px}
+.tag{font-size:12px;padding:0 8px;border-radius:999px;border:1px solid var(--c);color:var(--c);background:var(--cs);line-height:1.6;white-space:nowrap}
+.tag.w{background:transparent;border-style:dashed}
+.flagnote{font-size:12px;color:var(--warn);border:1px solid var(--warn);border-radius:999px;padding:0 8px;line-height:1.6}
+.preview{margin-top:7px;font-size:13.5px;color:var(--muted)}
+.preview b{color:var(--ink);font-weight:600}
+.preview .cnt{font-family:var(--font-mono);font-size:12px;color:var(--faint);margin-left:4px}
+
+.ws-detail{padding:2px 6px 26px 150px}
+.sec{margin-top:18px}
+.sec h3{font-family:var(--font-mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);margin:0 0 8px;font-weight:500}
+.plist{list-style:none;margin:0;padding:0;display:grid;gap:11px}
+.person{display:grid;gap:2px}
+.p-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px}
+.p-name{font-weight:600}
+.p-name.star{text-decoration:underline;text-decoration-color:var(--talk);text-decoration-thickness:2px;text-underline-offset:3px}
+.p-aff{color:var(--muted);font-size:13.5px}
+.p-title{font-size:14px}
+.p-title.none{color:var(--faint);font-size:13px}
+.p-works{font-size:13px;color:var(--muted);border-left:2px solid var(--line);padding-left:9px;margin-top:4px}
+.catpill{font-size:11px;font-weight:600;padding:0 6px;border-radius:3px;margin-right:6px;white-space:nowrap;line-height:1.6;display:inline-block}
+.catpill.causal{background:var(--c-causal-soft);color:var(--c-causal)}
+.catpill.master{background:var(--slate-soft);color:var(--ink)}
+.catpill.key{border:1px solid var(--line);color:var(--muted)}
+.inline{font-size:13.5px;color:var(--muted);margin:0}
+.inline b{color:var(--ink);font-weight:600}
+.compact{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:14px}
+.compact .p-aff{font-size:13px}
+.papers{list-style:none;padding:0;margin:0;display:grid;gap:9px}
+.paper{display:grid;grid-template-columns:76px minmax(0,1fr);gap:2px 10px}
+.ptype{font-family:var(--font-mono);font-size:10.5px;text-transform:uppercase;letter-spacing:.04em;padding:0 5px;border-radius:3px;border:1px solid var(--line);color:var(--muted);height:fit-content;margin-top:3px;text-align:center;white-space:nowrap}
+.ptype.oral{border-color:var(--ink);color:var(--ink)}
+.ptype.spot{background:var(--surface-2);color:var(--ink)}
+.ptitle{font-size:14px;font-weight:500;line-height:1.4}
+.pauth{grid-column:2;font-size:13px;color:var(--muted)}
+.pauth b{color:var(--ink)}
+.pauth.none{color:var(--faint)}
+.subh{font-size:13px;color:var(--muted);margin:14px 0 8px}
+.warn{background:var(--warn-soft);color:var(--warn);border-radius:6px;padding:8px 11px;font-size:13.5px;margin-top:14px}
+.evid{list-style:none;padding:0;margin:0;display:grid;gap:6px;font-size:13.5px}
+.evid li{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.evid .q{color:var(--muted)}
+.links{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13.5px}
+.empty{padding:28px 6px;color:var(--muted)}
+
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:12px;margin-top:16px}
+.pcard{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 15px;display:grid;gap:8px;align-content:start;min-width:0}
+.pcard.quiet{background:transparent;border-style:dashed}
+.pcard h4{margin:0;font-size:16.5px;font-weight:700;display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center}
+.apps{display:flex;flex-wrap:wrap;gap:6px}
+.app{appearance:none;font-size:12.5px;display:inline-flex;gap:6px;align-items:center;border:1px solid var(--line);background:var(--surface-2);border-radius:6px;padding:2px 8px 2px 4px;cursor:pointer;color:var(--ink);min-width:0}
+.app:hover{border-color:var(--muted)}
+.app .d{font-family:var(--font-mono);color:var(--muted);font-size:11px}
+.works{margin:0;padding-left:18px;font-size:13px;color:var(--muted);display:grid;gap:2px}
+.quietnote{font-size:12.5px;color:var(--warn)}
+.foot{margin-top:36px;font-size:12.5px;color:var(--faint);max-width:80ch}
+
+@media (max-width:700px){
+  .ws-head{grid-template-columns:minmax(0,1fr) 16px;grid-template-areas:"meta caret" "main main"}
+  .meta{display:flex;flex-wrap:wrap;gap:0 10px}
+  .meta .time{display:inline}
+  .ws-detail{padding:2px 6px 24px 6px}
+  .paper{grid-template-columns:64px minmax(0,1fr)}
+  .pgrid{grid-template-columns:minmax(0,1fr)}
+}
+@media (prefers-reduced-motion: reduce){.caret{transition:none}}
+</style>
+
+<div class="wrap">
+  <header class="mast">
+    <div class="eyebrow">NeurIPS 2026 · ICC Sydney · 12월 11일(금)–12일(토)</div>
+    <h1>NeurIPS 2026 Sydney Workshops</h1>
+    <p class="lede">시드니 워크샵 48개 중 관심 주제(인과·바이오·태뷸러·Interpretability·Uncertainty·시계열)에 걸리거나 인과 연구자·ML 대가가 나오는 30개를 정리했어요. 워크샵을 누르면 그 아래에 연사와 oral/spotlight 논문이 펼쳐져요. <b>Talk</b> 배지는 일정표에서 발표 슬롯을 확인한 사람만 붙였어요.</p>
+    <div class="stats" id="stats"></div>
+    <div class="legend" aria-label="역할 표기">
+      <span class="item"><span class="rb T">Talk</span>일정표에 발표 슬롯 확인</span>
+      <span class="item"><span class="rb TU">Talk 미확인</span>연사 명단엔 있으나 슬롯 없음</span>
+      <span class="item"><span class="rb P">패널만</span><span class="rb M">사회만</span>발표 없음</span>
+      <span class="item"><span class="rb O">주최</span><span class="rb L">명단에만</span>발표 없음</span>
+      <span class="item"><span class="rb A">논문 저자</span>oral·spotlight 공저자로만 등장</span>
+    </div>
+  </header>
+
+  <div class="tabs" role="tablist">
+    <button class="tab" role="tab" id="tab-ws" aria-selected="true" data-act="tab" data-tab="ws">워크샵<span class="n" id="n-ws"></span></button>
+    <button class="tab" role="tab" id="tab-people" aria-selected="false" data-act="tab" data-tab="people">주목 인물<span class="n" id="n-people"></span></button>
+  </div>
+
+  <section id="view-ws">
+    <div class="filters">
+      <div class="frow" id="topicRow"><span class="flabel">주제</span></div>
+      <div class="frow">
+        <span class="flabel">조건</span>
+        <div class="seg" role="group" aria-label="주제 결합 방식">
+          <button data-act="mode" data-v="or" aria-pressed="true">하나라도</button>
+          <button data-act="mode" data-v="and" aria-pressed="false">모두</button>
+        </div>
+        <label class="check"><input type="checkbox" id="strict"> CFP에 명시된 주제만</label>
+        <button class="chip k-star" data-act="star" aria-pressed="false"><span class="dot"></span>인과·대가 연사 Talk</button>
+      </div>
+      <div class="frow">
+        <span class="flabel">날짜</span>
+        <div class="seg" role="group" aria-label="날짜">
+          <button data-act="date" data-v="all" aria-pressed="true">전체</button>
+          <button data-act="date" data-v="12/11" aria-pressed="false">12/11 금</button>
+          <button data-act="date" data-v="12/12" aria-pressed="false">12/12 토</button>
+        </div>
+      </div>
+      <div class="frow">
+        <input class="search" id="q" type="search" placeholder="연사, 논문 제목, 저자, 워크샵 이름으로 찾기" aria-label="검색">
+        <span class="count" id="count"></span>
+        <button class="linkbtn" data-act="reset">필터 초기화</button>
+      </div>
+    </div>
+    <div id="list"></div>
+  </section>
+
+  <section id="view-people" hidden>
+    <div class="filters">
+      <div class="frow" id="pcatRow"><span class="flabel">분류</span></div>
+      <div class="frow">
+        <label class="check"><input type="checkbox" id="ptalk"> 이번에 Talk 하는 사람만</label>
+        <input class="search" id="pq" type="search" placeholder="이름이나 대표작으로 찾기" aria-label="인물 검색">
+        <span class="count" id="pcount"></span>
+      </div>
+    </div>
+    <div class="pgrid" id="pgrid"></div>
+  </section>
+
+  <p class="foot">기준: 2026-12-10에 각 워크샵 사이트와 NeurIPS 워크샵 페이지를 읽은 결과. 대부분 일정표가 "tentative"라 당일 변경될 수 있어요. 대표작은 인물 파악용 요약이라 원 논문으로 확인하세요. 시드니 워크샵 중 로보틱스·에이전트 시스템 등 나머지 18개는 넣지 않았어요.</p>
+</div>
+
+<script>
+const W = [
+{id:40, short:"ICBINB-Bio", title:"I Can't Believe It's Not Better (ICBINB): Failure Modes of AI in Biology", date:"12/11", time:"08:50–17:00", room:"MR C4.8", url:"https://icbinb-bio.github.io/", v:137508,
+ tags:{causal:["s","Causal mechanisms versus spurious correlation · Causal intervention and experimental design"], uq:["s","Uncertainty, calibration, and decision-aware reliability"], interp:["s","Interpretability and trustworthy biological inference"], bio:["s","genomics, cellular modeling, structural biology, and therapeutic discovery"]},
+ people:[
+  ["Caroline Uhler","MIT · Broad Institute (EWSC)","T","Causal principles for multi-modal data integration and translation"],
+  ["Anshul Kundaje","Stanford University","T","Multi-task sequence-to-omics models learn spurious off-target motif associations across cell contexts"],
+  ["Hoifung Poon","Microsoft Research","T","Toward Virtual Patient: AI for Accelerating Biomedical Discovery"],
+  ["Mona Singh","Princeton · Lewis-Sigler Institute","T","When Do Protein Language Models Work Well?"],
+  ["Barbara Engelhardt","Stanford University · Gladstone Institutes","T","Designing antibiotics with AI: Progress, Challenges, and Next Steps"],
+  ["Peter Koo","Cold Spring Harbor Laboratory","O"],["Maria Brbić","EPFL","O"],["Su-In Lee","University of Washington","O"],["Bianca Dumitrascu","Columbia University","O"],
+  ["Siba Smarak Panigrahi","EPFL","O"],["Masayuki Nagai","CSHL","O"],["Soham Gadgil","University of Washington","O"],["Ozgur Beker","Columbia University","O"]],
+ papers:[
+  ["spot","Treating the Symptom, Missing the Cause: Anatomy of a Scientific Reasoning Failure","Anna Gogleva, Martin Balla, Thomas Charman, Karl Gemayel"],
+  ["spot","Open-Weight MLLMs Cannot Compare What They Cannot Name","Wenxin Su, Anna Kreshuk"],
+  ["spot","Knowledge graphs beat foundation models for gene perturbation prediction, but only the non-causal ones.","Sebastien Boyer, Ilann Amiaud--Plachy, Oliver Bent"],
+  ["spot","Causal variant underestimation is a major overlooked driver of sequence-to-function model underperformance","Shiron Drusinsky, Katherine S Pollard"],
+  ["spot","Misalignments in Generative Protein Design: Thermodynamic Filtering Fails to Predict Specificity","Safwan Diwan, Mattias Tolhurst, Jeff Nivala"],
+  ["spot","Sparse crosscoders identify antibody features gained during fine-tuning of protein language models","Wiona Glänzer, Sai Reddy, Alexander Yermanos"]],
+ pnote:"Spotlight 6편, oral 없음. 포스터 목록은 NeurIPS 포털에만 있어요.",
+ note:"16:00 패널 참가자는 공개되지 않았어요. Flagship Pioneering(11:30)·Cradle(13:50) 짧은 talk은 회사명만 나와 있어요."},
+
+{id:38, short:"Interp-Science", title:"Interpretability as a Science: Toward Rigorous Foundations for Understanding LLMs", date:"12/11", time:"08:10–17:00", room:"Hall 2", url:"https://interpscience.github.io/", v:137527,
+ tags:{interp:["s","engage with the scientific foundations of interpretability"], causal:["s","Causal and interventional methods for grounding interpretability claims"]},
+ people:[
+  ["Pradeep Ravikumar","Carnegie Mellon University","T",null],
+  ["Been Kim","Google DeepMind","T",null],
+  ["Peter Koo","Cold Spring Harbor Laboratory","T",null],
+  ["Surya Ganguli","Stanford University","T",null],
+  ["Francesco Montagna","ISTA","T",null,"l"],
+  ["Viki Schuster","MIT · EWSC (Broad Institute)","T",null,"l"],
+  ["Chandler Squires","Carnegie Mellon University","T",null,"l"],
+  ["Sarah M. Erfani","University of Melbourne","T",null,"l"],
+  ["Dhanya Sridhar","Mila · Université de Montréal","O"],["Navita Goyal","University of Maryland","O"],["Patrik Reizinger","MPI-IS Tübingen","O"],
+  ["Shruti Joshi","Mila","O"],["Gemma Moran","Rutgers University","O"],["David Klindt","CSHL","O"],["Hal Daumé III","University of Maryland","O"]],
+ papers:[
+  ["contrib","Explaining Attention with Program Synthesis",null],
+  ["contrib","Mechanistic Interpretability Needs Philosophy",null],
+  ["contrib","Reward Basis Decomposition for Interpreting Preference Heterogeneity",null],
+  ["contrib","Causal Chain of Thought: Mitigating Attention Leakage via Context Isolation",null]],
+ pnote:"Accepted 목록 미공개. Contributed talk 4편은 제목만 공개.",
+ note:"Invited talk 4명(Ravikumar 08:20, Kim 09:30, Koo 13:30, Ganguli 14:10)과 10분 라이트닝 talk 4명. talk 제목은 아무도 공개되지 않았어요. 패널은 없고 브레이크아웃 세션 진행자는 미공개."},
+
+{id:14, short:"TAE", title:"Can We Trust AI Evaluation? Robustness, Causality, and Risk in Modern AI Assessment", date:"12/12", time:"08:00–17:00", room:"MR C2.2 & C2.3", url:"https://tai-eval.github.io/", v:137525,
+ tags:{causal:["s","Measurement and causal validity · causal, structural, or statistical assumptions"], uq:["s","calibration error (Uncertainty and robustness 토픽)"]},
+ people:[
+  ["Bin Yu","UC Berkeley","T",null],
+  ["James Bailey","Monash University","T",null,"m"],
+  ["Soheil Feizi","University of Maryland","T",null],
+  ["Jindong Gu","University of Oxford","T","Responsible Text-to-Image Generation","p"],
+  ["Tiberio Caetano","Gradient Institute","T","The easiest person to fool: a reminder from Feynman for frontier AI evaluation"],
+  ["Liming Zhu","CSIRO · UNSW","T","When Does an AI Evaluation Still Apply?","p"],
+  ["Kate Conroy","Australian AI Safety Institute","T","AI Safety from benchmarks to systems safety","p"],
+  ["Tim Rutherford","Minderoo Foundation · UWA","P"],["Zoe Jay Hawkins","Tech Policy Design Institute","P"],
+  ["Hanxun Huang","University of Melbourne","O"],["Barbara Tarantino","University of Pavia","O"],["Paolo Giudici","University of Pavia","O"],
+  ["Xingjun Ma","Fudan University","O"],["Eduard Hovy","University of Melbourne","O"],["Sarah M. Erfani","University of Melbourne","O"]],
+ papers:[],
+ pnote:"Accepted 223편, oral·spotlight 지정 없이 포스터 세션만 있어요.",
+ note:"Bin Yu는 첫 invited talk(08:15–09:00)이고 패널에는 없어요. 16:00 패널 사회는 James Bailey."},
+
+{id:43, short:"ATTRIB", title:"ATTRIB: Workshop on Data Attribution and Provenance", date:"12/12", time:"08:40–16:30", room:"MR C4.1", url:"https://attrib-workshop.cc/", v:137524,
+ tags:{causal:["s","Contributive attribution aims to estimate the causal effect of training data on model behavior"], interp:["w","attribution that is interpretable, auditable"], tab:["w","contributed talk: Attributing Tabular Foundation Models"]},
+ people:[
+  ["Aileen Nielsen","UMass School of Law","T","Attribution All the Way Down: Tracing Outcomes and Errors in Human-AI Workflows"],
+  ["Sewon Min","UC Berkeley","T","The Models Behind the Model: Auditing the Hidden Supply Chains of AI"],
+  ["Jennifer Maisel","Rothwell Figg","T","Fireside Chat: Data Attribution and Law"],
+  ["Chandler Squires","Carnegie Mellon University","T","Causality, interpretability, and controllability: An identifiability-theoretic perspective on attribution"],
+  ["A. Feder Cooper","Yale (incoming)","T","Where memorization science meets copyright (and where it doesn't)"],
+  ["Bryan Kian Hsiang Low","National University of Singapore","T","AI to Check AI: Data Attribution, Provenance, and Removal (Machine Unlearning)"],
+  ["Bálint Mucsányi",null,"O"],["Sarah H. Cen",null,"O"],["Andrew Ilyas",null,"O"],["Elisa Nguyen",null,"O"],["Sung Min Park",null,"O"],["Teddi Worledge",null,"O"]],
+ papers:[
+  ["contrib","Tracing Generated Samples to Training-Data Clusters in Flow-Matching Models","Rania Briq, Ohad Fried, Michael Kamp, Stefan Kesselheim"],
+  ["contrib","Data Attribution Should Steer Pretraining","Glenn Matlin, Chandreyi Chakraborty, Mohammed Rehan Parwani, Saehee Eom, Anthony Wen-Ming Zang, Akhil Theerthala, Arjun Chatterjee, Tejas Khandwekar, Brandon Michaels, Alvin Deng, Mark Riedl"],
+  ["contrib","LinMix: Data Mixing as Linear Domain Attribution","Hubert Baniecki, Przemyslaw Biecek, Martin Pawelczyk"],
+  ["contrib","From Behavior to Provenance: Attributing Tabular Foundation Models to Synthetic Pretraining Data","Mohamed Bouadi, Nassim Bouarour, Shivam Dubey, Aditya Tanna, Vinay kumar Sankarapu"]],
+ pnote:"Contributed talk 4편(12:45–13:45). Oral·spotlight 구분은 없어요.",
+ note:"패널은 없어요. Jennifer Maisel은 10:15–11:15 파이어사이드 챗."},
+
+{id:36, short:"XAI4Science", title:"XAI4Science: Knowledge Discovery and Trust through Interpretable Foundation Models", date:"12/12", time:"08:00–17:00", room:"Cockle Bay Room 1", url:"https://xai4science.github.io/", v:137494,
+ tags:{interp:["s","Ante-hoc interpretability · Post-hoc attribution & evaluation · Physics-consistent explanations"], causal:["w","causal structure (physics-consistent explanations 안에서)"], bio:["w","Medicine, Healthcare, Biology를 예시 도메인으로"]},
+ people:[
+  ["Hugues Turbé","University of Geneva","T","What Can Explainable AI Do for Medicine?"],
+  ["Catarina Pinto Moreira","University of Technology Sydney","T",null],
+  ["Gary Froyland","UNSW Sydney","T","Operator-theoretic and learning approaches to climate analysis"],
+  ["Flora Salim","UNSW Sydney","T","From forecasting to downscaling with neural operators and diffusion"],
+  ["David Rolnick","McGill · Mila","T","Application-driven interpretability in AI-for-climate"],
+  ["Leonardo Pesce","NUS","O"],["Jiawen Wei","NUS","O"],["Gianmarco Mengaldo","NUS","O"],
+  ["Max Welling",null,"L"]],
+ papers:[
+  ["contrib","Learning Interpretable Parametric Neural ODEs for Bifurcating Dynamical Systems","Mario Sinani, Ben Moseley, Andrew Wynn, Urban Fasel, Rafael Palacios, Steven Brunton"],
+  ["contrib","Beyond Post-Hoc Saliency: Assessing Mechanistic Representation Interventions in a Deep Learning Weather Model","Philine Lou Bommer, Marlene Kretschmer, Emma Kasteleyn, Anna Hedström, Ana Lucic, Fanny Lehmann, Marina MC Höhne"],
+  ["contrib","MOF-VERIFY: A Failure-Aware Agentic Harness for MOF Hypothesis Verification","Donghyun Lee, Taehoon Lee, GeonHee Ahn, Jieun Kim, Jihyun Park, Suyeon Cho, Yoona Kim, Chaerim Shin, Hoi Ri Moon, Jonggeol Na, Sukho Hong, Jihwan OH, Soo Kyung Kim"],
+  ["contrib","Emergent Codon Frame Representations and Causal Translation Steering in Genomic Foundation Models","Jake Kovalic, Rachel C. Zhang, Shirley Ho, Siavash Golkar"]],
+ pnote:"Contributed talk 4편. Accepted 목록은 사이트에 없어요.",
+ note:"13:35 패널 'The Interpretability Gap: Is a Black Box Prediction Better than No Prediction?' 참가자는 미공개. Max Welling은 NeurIPS 페이지 명단에만 있고 사이트에는 역할이 없어요."},
+
+{id:8, short:"FMTS", title:"Foundation Models for Temporal Systems: From Forecasting to World Modeling", date:"12/11", time:"08:00–16:50", room:"C4.5", url:"https://fmts-workshop.github.io/", v:137514,
+ tags:{ts:["s","time-series foundation models · time series with text, video, graphs, sensors"], uq:["s","calibrated probabilistic forecasting · calibration and conformal uncertainty quantification"], causal:["w","oral: WhatIf-Bench (intervention-aware forecasting)"], bio:["w","oral: wearable health models"]},
+ people:[
+  ["Rose Yu","UC San Diego","T",null],["Michael W. Mahoney","UC Berkeley · ICSI · LBNL","T",null],["Abdul Fatir Ansari","AWS","T",null],
+  ["Aditi Krishnapriyan","UC Berkeley","T",null],["Marinka Zitnik","Harvard Medical School","T",null],["Daniel F. Schmidt","Monash University","T",null],
+  ["Flora Salim","UNSW Sydney","T",null],["Junnan Li","Salesforce","T",null],["William Gilpin","UT Austin","T",null],
+  ["Boris N. Oreshkin","Amazon","O"],["Mayank Jauhari","Amazon","O"],["Danielle Maddix Robinson","Siemens","O"],["Omri Azencot","Ben-Gurion University","O"],
+  ["Ming Jin","Griffith University","O"],["Emadeldeen Eldele","Khalifa University","O"],["Chenghao Liu","Datadog","O"],["N. Benjamin Erichson","Berkeley Lab · ICSI","O"]],
+ papers:[
+  ["oral","Interweaving Marginals into Multivariate Sample Paths: Training-Free Dependence Construction for Probabilistic Time Series Foundation Models",null],
+  ["oral","Pretraining Buys Short-Horizon Direction: A Randomly-Initialized Control for Frozen Temporal Representations",null],
+  ["oral","WhatIf-Bench: Benchmarking Intervention-Aware Time Series Forecasting",null],
+  ["oral","Joint Simulation-Experiment Training Improves Balanced Prediction in Physical Systems",null],
+  ["oral","Per-User History Beats Population Size When Scaling Wearable Health Models",null],
+  ["oral","Rethinking Long-Horizon Forecasting Leaderboards: Most Published Margins Fall Within the Noise of Their Own Test Set",null],
+  ["oral","What a Forecasting Leaderboard Can Establish: Resolution Reporting for Zero-Shot Time-Series Models",null],
+  ["oral","Validation Without Warning: Agreement-on-the-Line for Forecasting and a Label-Free Test of When It Breaks",null],
+  ["oral","Vendster: An Evaluation Arena to Investigate How Forecasting Tool Quality Affects LLM Agent Behaviors in Buyer-Vendor Negotiation",null]],
+ pnote:"Oral 9편(10분), 저자는 사이트에 없어요(OpenReview NeurIPS.cc/2026/Workshop/FMTS).",
+ note:"Invited talk 9개 모두 25분 슬롯이 있지만 제목은 미공개. 소개문에 'moderated panel'이 있지만 프로그램에는 패널이 없어요."},
+
+{id:6, short:"Stoch-Dynamics", title:"AI for Stochastic Dynamics: From Theoretical Foundations to Scientific Applications", date:"12/11", time:"09:00–17:00", room:"C3.2", url:"https://eethanshi.github.io/stochastic-dynamics-2026/", v:137519, unverified:true,
+ tags:{ts:["s","Probabilistic forecasting (요약으로만 확인)"], uq:["s","uncertainty quantification (요약으로만 확인)"]},
+ people:[
+  ["Anima Anandkumar","Caltech","T",null],["Zongyi Li","MIT · NYU","T",null],["Gary Froyland","UNSW Sydney","T",null],
+  ["Nikola Kovachki","NVIDIA","T",null],["Liang Hong","Shanghai Jiao Tong University","T",null],["Hao Ni","UCL","T",null],
+  ["Dai Shi","University of Cambridge","O"],["Andi Han","University of Sydney","O"],["Bingxin Zhou","SJTU","O"],["Junbin Gao","University of Sydney","O"],
+  ["Valentin De Bortoli","Google DeepMind · ENS","O"],["Luke Thompson","University of Sydney","O"],["José Miguel Hernández-Lobato","University of Cambridge","O"]],
+ papers:[
+  ["oral","StochLOB: Heavy-Tailed Score Matching for Robust Limit Order Book Trend Prediction",null],
+  ["oral","SHIFT: Stochastic Hidden-Trajectory Deflection for Removing Diffusion-based Watermarks",null],
+  ["oral","SDECast: Probabilistic Weather Forecasting in Continuous Time with Neural SDEs",null],
+  ["oral","Steering Diffusion Models to Rare Events with Sequential Monte Carlo",null],
+  ["oral","Normalizing Flow Maps",null],
+  ["oral","Numerical Integration on Bounded Domains via Learned Reflected Diffusions",null]],
+ pnote:"일정표상 oral 6편, 저자 미공개. 사이트 통계 상자엔 '3 contributed orals'라고 되어 있어 서로 맞지 않아요.",
+ note:"사이트 본문이 거대한 inline 이미지에 묻혀 원문을 못 읽고 소스의 모델 요약으로만 확인했어요. 연사·논문을 현장에서 다시 확인하세요. 주최자 7명과 방·날짜는 NeurIPS 페이지와 일치해요."},
+
+{id:47, short:"Brain&Body FM", title:"Foundation Models for the Brain and Body", date:"12/12", time:"08:00–17:00", room:"Hall 1", url:"https://brainbodyfm-workshop.github.io/", v:137530,
+ tags:{ts:["s","biosignal timeseries: any temporal signal generated by the brain or body"], bio:["s","Applications to health and clinical diagnosis"], interp:["s","Interpretability of biosignal representations"]},
+ people:[
+  ["Giulia Lioi","IMT Atlantique","T","Foundation Models for EEG"],
+  ["Simon Dahan","Meta","T","Foundation Models for fMRI"],
+  ["Chethan Pandarinath","Emory · Georgia Tech","T","Foundation Models for Invasive Electrophysiology and BCI"],
+  ["A. Ali Heydari","Google","T","Foundation Models for Wearable Physiological Sensing"],
+  ["Hubert J. Banville","Meta","P"],["Konstantinos Kontras","KU Leuven · MIT","P"],["Maitreyee Wairagkar","UC Davis","P"],
+  ["Pierre Guetschel","Donders Institute","M",null,"o"],
+  ["Mehdi Azabou","Constellation","O"],["Nanda H. Krishna","Mila","O"],["Jonathan D. McCart","Emory · Georgia Tech","O"],["Alexandre Andre","UPenn","O"],["Melanie Segado","Stanford","O"]],
+ papers:[
+  ["spot","The Platonic Brain: Representational Convergence in EEG Foundation Models","Nicolas Waehner, Enzo Tagliazucchi, Jacobo Sitt, Demian Wassermann, Giovanni Franco Gabriel Marraffini, Trinidad Borrell"],
+  ["spot","Pretraining for Sample-Efficient Neural Interfaces","Ben Tang, Zachary Spalding, Gregory B. Cogan"],
+  ["spot","Scaling fMRI Foundation Models with Native-Space Data from Heterogeneous Public Studies","Xujin Chris Liu, Connor Lane, Hassan Muhammad, Tanishq Mathew Abraham, Paul Steven Scotti"],
+  ["spot","Decoding Unseen Concepts from fMRI to Image via Encoder-generated fMRI Training","Peter Yongho Kim, Juhyeon Park, Dongsheng Li, Yansen Wang, Dongqi Han, Mingqing Xiao, Taesup Moon"],
+  ["spot","CorticAll: A Universal Cortical Decoder","Michał Olak, Margarida Sousa, Tommaso Boccato, Forough Habibollahi, Moein Khajehnejad, Matteo Ferrante"],
+  ["spot","Decoding financial trading decisions in the wild with physiological foundation models and LLMs","James Orme-Rogers, Jacek Dmochowski, Paul Sajda"],
+  ["spot","Mighty Mouse: A Pose Foundation Model That Remembers What You Never Labeled","Lenny Aharon, Kyle Daruwalla, Xun Helen Hou, Masashi Kondo, Masanori Matsuzaki, Keisuke Sehara, Fanny Cazettes, Aberlenc Aurelien, International Brain Laboratory, Liam Paninski, Matthew R Whiteway"],
+  ["spot","Scaling Whole-Body Human Musculoskeletal Behavior Emulation for Specificity and Diversity","Yunyue Wei, Chenhui Zuo, Shanning Zhuang, Haixin Gong, Yaming Liu, Yanan Sui"]],
+ pnote:"7분 spotlight talk 8편.",
+ note:"Banville·Kontras·Wairagkar는 'Invited Speakers & Panelists'에 있지만 일정표엔 패널만 있어요. 12:00 EEG/EMG 챌린지 수상자 talk은 이름 미공개."},
+
+{id:5, short:"AI4Sci-Verify", title:"AI for Science: Verification in the Age of AI Scientists", date:"12/12", time:"08:30–17:00", room:"Grand Ballroom B1", url:"https://ai4sciencecommunity.github.io/neurips26.html", v:137492,
+ tags:{uq:["s","uncertainty quantification · calibration of surrogate models against experiments"], bio:["w","physics, chemistry, biology, climate"]},
+ people:[
+  ["Charlotte Deane","University of Oxford","T",null],["Adam Zsolt Wagner","Google DeepMind","T",null],["Anna Scaglione","Cornell","T",null],
+  ["Amanda Barnard","Australian National University","T",null],["Teresa Head-Gordon","UC Berkeley","T",null],["Mario Krenn","University of Tübingen","T",null],
+  ["Sunny Kang",null,"T","AbbVie AI Partnerships (스폰서 세션)"],
+  ["Priya Donti","MIT","M",null,"o"],
+  ["David Rolnick","McGill · Mila","P"],["Irina Espejo","NYU · Polymathic AI","P"],["Cheng Soon Ong","CSIRO · ANU","P"],["Lina Yao","UNSW","P"],["Arash Vahdat","NVIDIA","P"],
+  ["Marinka Zitnik","Harvard","O"],["Yuanqi Du","Microsoft Research","O"],["Ada Fang","Harvard","O"],["Anvita Bhagavathula","MIT","O"],["Ana Rivera","MIT","O"],["Emilien Dupont","Google DeepMind","O"]],
+ papers:[],
+ pnote:"Contributed talk 슬롯 6개(10분)가 있지만 제목·발표자는 미공개.",
+ note:"일정표는 'Tentative'. 사이트 일부엔 아직 '12/11 또는 12/12'로 남아 있지만 일정표와 NeurIPS 페이지 모두 12/12예요. invited talk 제목은 미공개."},
+
+{id:20, short:"PowerGrids", title:"AI Foundations for Power Grids: From Models to Deployment at Scale", date:"12/12", time:"08:15–16:45", room:"MR C2.5 & C2.6", url:"https://ai4powergrids.github.io/", v:137491,
+ tags:{ts:["w","CFP엔 없음, 수요·발전 예측 응용"], uq:["w","oral: under Forecast Uncertainty"]},
+ people:[
+  ["Christine Chen","University of British Columbia","T","AI for control and operation of modern power grids: opportunities and challenges"],
+  ["Weiwei Yang","Asemic.ai","T","From GridSFM to Asemic: Foundation Models for Feasible Grid Decisions"],
+  ["Nando Ochoa","University of Melbourne","T","Learning Where No Electrical Model Exists: Voltage Calculations from Real Smart Meter Data"],
+  ["Hendrik Hamann","Stony Brook · Brookhaven","T","Quo vadis - Grid Foundation Models"],
+  ["Luis Piloto","Google DeepMind","T","Accelerating Power System Optimization with Machine Learning"],
+  ["Pascal Van Hentenryck","Georgia Tech · Gurobi","T","Trustworthy AI for Power Systems Operations","r"],
+  ["Minghua Chen","CUHK-Shenzhen · CityU","T","Learning to Solve Optimal Power Flow and Constrained Optimization: From DeepOPF to Provable Feasibility …"],
+  ["Bernardo Costa","FGV EMAp","T","Can we detect multistage strategies in the Energy market?"],
+  ["Priya Donti","MIT","P"],["Arnaud Zinflou","Hydro-Québec","P"],["James McNeill","GE Vernova","P"],["Christopher Yeh",null,"M"],
+  ["Andrea Britto Mattos Lima",null,"O"],["Wenqi Cui",null,"O"],["Nicolas Christianson",null,"O"],["Rabab Haider",null,"O"],["Baosen Zhang",null,"O"],["Thomas Brunschwiler",null,"O"]],
+ papers:[
+  ["oral","Learning Adaptive Topology-Aware Line Margins for AC Optimal Power Flow under Forecast Uncertainty and Distribution Shift","David J. K. Smith, Thomas Morstyn"],
+  ["oral","FLARE: Physics-Grounded Evaluation of Language-Model Agents for Feeder Restoration with Degraded Observations","BHVSP Subrahmanyam, Neeraj Choudhary"],
+  ["oral","Benchmarking CPU, GPU, and ML Power-Flow Solvers from 14 to 70,000 Buses","Benjamin Donnot, Sami Tazi, Eva Boguslawski, Noureddine Henka"],
+  ["oral","Toward Out-of-Distribution Generalization in Neural AC Power Flow","Ojas Sanghi, Anvita Bhagavathula, Alvaro Carbonero, Priya L. Donti"]],
+ pnote:"Oral 4편. 포스터 약 27편은 생략.",
+ note:"Van Hentenryck는 원격 발표. FLARE oral도 원격."},
+
+{id:26, short:"AI4DD", title:"AI for Drug Discovery: Bridging the Translation Gap", date:"12/11", time:"09:00–17:00", room:"MR C3.3", url:"https://ai4dd-neurips2026.github.io/", v:137529,
+ tags:{bio:["s","drug discovery · molecular property and ADMET"], uq:["s","uncertainty quantification · calibration · conformal and selective prediction"], causal:["w","causal and mechanistic interpretation"], interp:["w","causal and mechanistic interpretation"]},
+ people:[
+  ["Le Song","GenBio AI · MBZUAI","T","AIDO Cell: A World Model for the Virtual Cell","p"],
+  ["Matt Onsum","Calico Life Sciences","T","Artificial Intelligence, Real Biology: Signs of Life in Computational Drug Discovery"],
+  ["Xixian Chen","SIFBI, A*STAR","T","AI Meets Protein Engineering: Challenges and Opportunities from a Wet-lab Perspective"],
+  ["Will Hua","Aureka","T","Autonomous Drug Discovery as an Environment for Intelligence"],
+  ["Pat Walters","OpenADMET · UCSF","T","OpenADMET - Raising the bar on ADMET prediction with open science","p"],
+  ["Patrick Schwab","GSK","T",null],
+  ["Cheng He","Mirxes","T",null],
+  ["Matthew Jacobson","AIDD, A*STAR","P"],["Lipeng Lai","XtalPi","P"],["Sunny Kang","AbbVie","P"],["Chuan-Sheng Foo","Calico Life Sciences","M"],
+  ["Ivor Tsang","A*STAR · NTU · UTS","O"],["Yinghua Yao","A*STAR","O"],["Yu Xie","Microsoft Research","O"],["Steve Ling","UTS","O"],["Andrea Zerio","A*STAR · Aalborg","O"],
+  ["Yew Soon Ong","NTU (advisory board)","L"]],
+ papers:[],
+ pnote:"Oral 5편(10:50–11:40) 슬롯이 있지만 제목·저자는 OpenReview에만 있고 사이트엔 없어요.",
+ note:"Patrick Schwab·Cheng He는 talk 슬롯은 있지만 제목 미공개."},
+
+{id:12, short:"ASCI", title:"AI at Scale for Clinical Impact (ASCI): Cancer Pathology Foundation Models", date:"12/11", time:"08:00–17:00", room:"MR C4.11", url:"https://asci.artificialintelligencepathology.org/", v:137513,
+ tags:{bio:["s","multimodal clinical data · Pathology-aware learning"], interp:["s","Interpretability, biological insight, and real-world deployment"], uq:["w","uncertainty estimation (소개문)"]},
+ people:[
+  ["Thomas Fuchs","Eli Lilly","T","The AI Revolution in Cancer: From Computational Pathology to Clinical Impact","p"],
+  ["Hoifung Poon","Recursion","T","Toward Virtual Patient: AI for Accelerating Medical Discovery","p"],
+  ["Piotr Bojanowski","Meta","T","Self-supervised learning for scientific imaging","p"],
+  ["Jana Lipkova","UC Irvine","T","SURFER: Foundation model for survival prediction in oncology","p"],
+  ["Ruijiang Li","Stanford University","T","Spatial biology and pathology foundation models for precision oncology","p"],
+  ["Jakob Nikolas Kather","TU Dresden","T","Foundation Models and Agents in Cancer Research and Oncology","p"],
+  ["Bo Wang","University of Toronto","T",null,"p"],
+  ["Jorge Reis-Filho","Foresite Labs","T",null,"p"],
+  ["Nigam Shah","Stanford University","T","Clinical Impact from RWE to Agentic Systems","p"],
+  ["Danielle Bitterman","AstraZeneca","T",null,"p"],
+  ["Chad Vanderbilt",null,"O"],["Neeraj Kumar",null,"O"],["Gabriele Campanella",null,"O"],["Ruchika Verma",null,"O"],["Jia Wu",null,"O"],["Jianjun Zhang",null,"O"],
+  ["Luisa M. Solis Soto",null,"O"],["Rukhmini Bandyopadhyay",null,"O"],["Muhammad Waqas",null,"O"],["Hamid Reza Tizhoosh",null,"O"],["Wataru Uegami",null,"O"],
+  ["Saghir A. Al-Fasly",null,"O"],["Joel Saltz",null,"O"],["Jakub Kaczmarzyk",null,"O"],["Kostas Triaridis",null,"O"],["Katherine Hoadley",null,"O"],
+  ["Melissa Troester",null,"O"],["Gregory M. Goldgof",null,"O"],["Ali Kamali",null,"O"],["Siddharth Singi",null,"O"]],
+ papers:[
+  ["spot","Predicting Single-Cell Spatial Gene Expression from H&E using Pathology Foundation Models","Ashley P. Tsang, Evan Liu, Conrad Foo, Bob Chen, Hassaan Maan, Donny Chan, Elisa Penna, Veronica Ibarra Lopez, Hector Corrada Bravo, Aicha BenTaieb, Lisa M. McGinnis, Runmin Wei, Kenneth T Gao"],
+  ["spot","Pathology attention-based multi-instance learning predicts single-cell gene expression from histopathology","Xiao Tan, Andrew Su, Samuel Tan, Zherui Xiong, Ashandeep Kaur, Blake O'Brien, Dominic Purcell, Peter Soyer, Kiarash Khosrotehrani, Quan Nguyen"],
+  ["spot","One Click per Cell Type Suffices: Training-free Group Interaction for Cell Instance Segmentation","Sanghyun Jo, Seo Jin Lee, Seohyung Hong, Yoorim Gang, Hyeongsub Kim, Hyungseok Seo, Kyungsu Kim"],
+  ["spot","Stain-Invariant Invasive-Region Detection from a Pathology Foundation Model: Cross-Cohort and Cross-Stain Transfer without Retraining","Devansh Lalwani, Swapnil Bhat, Rimlee Dutta"],
+  ["spot","Virtual Stain Translation from H&E to PD-L1 IHC with Latent Conditional Flow Matching","Arjun Gurjar, Ameya Daigavane, Andrew Benz, Lucas Samir Ramalho Cavalcante, Michela Meister, Yubin Xie, Dexter Antonio, Ryan Dalton, Dulce Ovando Morales, Rodney Collins, Francis Fernandez, Anastasia Mavropoulos, Joy S Tea, Emily Corse, Ryosuke Kita, Lacey J Padron, Daniel Bear, Ronald W Alfa, Meromit Singer, Eshed Margalit"],
+  ["spot","Community Learning Ledgers for Cancer Navigation in Small Island Developing States","Allana Roach, Amy Amow, Rajini Haraksingh, Nicholas Archer, Elena Cyrus, Alexander Newton Evans, Neville Calleja, Robertico Croes, Irman Forghani, Anil Bajnath, Dexter Hadley"],
+  ["spot","OncoNoteBERT: A Foundation Representation Model for Natural Language Processing of Real-World Outpatient Oncology Notes","Wuraola Oyewusi, Eliana Vasquez Osorio, Goran Nenadic, Gareth Price"],
+  ["spot","HistoFID: Calibrating Fréchet-Distance Evaluation across Pathology Foundation Models","Devansh Lalwani, Swapnil Bhat, Rimlee Dutta, Maulik Shah"],
+  ["spot","Input- and Feature-Space Correction for Cross-Hospital IHC Grading","Jongwoon Lee, Jhair Gallardo, Christopher Kanan"]],
+ pnote:"Spotlight talk 9편. 포스터 26편은 생략.",
+ note:"talk 연사 10명 모두 오전 또는 오후 패널을 겸해요. Bo Wang·Reis-Filho·Bitterman은 'Title forthcoming'."},
+
+{id:27, short:"Simbiochem", title:"Machine Learning for Simulations in Biology and Chemistry (Simbiochem)", date:"12/11", time:"08:45–17:00", room:"MR C4.6 & C4.7", url:"http://www.simbiochem.com/", v:137515,
+ tags:{bio:["s","simulations in biology and chemistry"], uq:["w","uncertainty-aware prediction (소개문)"]},
+ people:[
+  ["John Chodera","MSKCC","T","Opening keynote (제목 미공개)","p"],
+  ["Jack Yang","UNSW Sydney","T","Closing keynote (제목 미공개)"],
+  ["Yu-Shan Lin","Tufts University","T",null],["Ai Niitsu","RIKEN IMS","T",null],["Yu Xie","Microsoft Research AI for Science","T",null],
+  ["Anthony Costa","NVIDIA","P"],["Kristine Deibler","Novo Nordisk","P"],["Masatoshi Uehara","OpenAI","P"],["Pranam Chatterjee","University of Pennsylvania","M"],
+  ["Bruno Trentini","Oxford · NVIDIA","O"],["Emine Kucukbenli","NVIDIA","O"],["Jigyasa Nigam","MIT","O"],["Maxim Secor","Novo Nordisk","O"],["Ole Winther","Copenhagen · DTU","O"],["Runzhong Wang","MIT","O"],
+  ["Michael Bronstein","Oxford · AITHYRA (advisor)","L"],["Marwin Segler","Microsoft Research (advisor)","L"],["Tejs Vegge","DTU (advisor)","L"]],
+ papers:[
+  ["spot","Cross-taxon Coarse-Grained IDP Simulations Enable Architecture-Independent Generalization","Juan Velasquez"],
+  ["spot","Towards a General-Purpose Model for the Chemistry Discovery Workflow","Marvin Alberts"],
+  ["spot","High Accuracy Protein Structural Ensemble Prediction with Generative Flow Models","Yogesh Verma"],
+  ["spot","PhysECD: A Physics-Constrained E(3)-Equivariant Framework for Electronic Circular Dichroism Spectrum Prediction","Yi Jiang"],
+  ["spot","Designing Ligated Nanoclusters with Flow Matching and Natural Language","Marvin Alberts"],
+  ["spot","All-Atom GPCR-Ligand Dynamics Simulation via a Residual Isometric Latent Flow Model","Jiying Zhang"]],
+ pnote:"Spotlight 6편(53편 중). 사이트엔 논문당 이름이 하나만 있어 발표자인지 1저자인지 불분명해요. best paper 1편이 이 중에 있다고만 나와요.",
+ note:"패널 'Agents & Simulations'(15:30)."},
+
+{id:35, short:"AgenticLS", title:"Agentic AI for Biological Discovery: Toward Closed-Loop Life-Science Intelligence", date:"12/11", time:"09:00–17:00", room:"Grand Ballroom B1", url:"https://agenticls.github.io/", v:137498,
+ tags:{bio:["s","Biological foundation models · biology-specialized models"], uq:["w","calibrated uncertainty (평가·벤치마크 토픽)"]},
+ people:[
+  ["Amir Shanehsazzadeh","Anthropic","T","Agentic AI for life sciences (주제 설명)"],
+  ["Joy Jiao","OpenAI","T","Agentic AI for life sciences (주제 설명)"],
+  ["Michelle Lee","Medra AI","T","Physical-AI scientist platform; robotic closed-loop biology (주제 설명)","p"],
+  ["Le Cong","Stanford University · Acelegen","T","Scalable AI-driven Genome Technology for Programming Immune and Stem Cells","p"],
+  ["Will Hua","Aureka Biotechnologies","T","Autonomous Drug Discovery as an Environment for Intelligence"],
+  ["Eli Carrami","Isomorphic Labs","P"],["Tommaso Biancalani","Lila Sciences","P"],
+  ["Mengdi Wang","Princeton","O"],["Le Song","GenBio AI · MBZUAI","O"],["Xiner Li","Genentech","O"],["Masatoshi Uehara","OpenAI","O"],
+  ["Ehsan Hajiramezanali","Genentech","O"],["Philipp Sven Lars Schäfer","Heidelberg University Hospital","O"],["Carl Edwards","Genentech","O"],
+  ["Aviv Regev","Genentech · Roche (advisory board)","L"]],
+ papers:[
+  ["oral","Generalizable and Agent-Contextualized Metagenomic Viral Detection with Viromancer","Jonathan Feldman"],
+  ["oral","Evaluating and improving AI agents for sequencing protocol understanding","Chi-Lam Poon"],
+  ["oral","Agentic Discovery in RNA Editing","Gal Oren"],
+  ["oral","Are We Measuring Scientific Intelligence? Rethinking the Evaluation of AI Scientists","Kate Zhang, Yuante Li"],
+  ["oral","Beyond Action Entropy: Quotient-Space Exploration for Biological Hypotheses in Genome-Scale Metabolic Model Repair","Xuan Gong"],
+  ["oral","When Metropolis and Hastings Meet Bradley and Terry: Exact MCMC From Preference Voting","Ariel Smogorghevski"]],
+ pnote:"Oral 6편(10:20–11:10). 논문당 이름이 하나뿐이라 발표자인지 1저자인지 불분명해요.",
+ note:"talk 옆 문구 일부는 제목이 아니라 주제 설명일 수 있어요."},
+
+{id:31, short:"GenAI4Health", title:"GenAI for Health: Agentic Systems, Clinical Trust, and Future Potential", date:"12/12", time:"08:00–17:00", room:"Parkside 1", url:"https://genai4health.github.io/2026-NeurIPS/", v:137506,
+ tags:{bio:["s","diagnosis, prognosis, triage, and care planning · EHR data"], interp:["s","Explainability, transparency, and interpretability in clinical AI"], uq:["w","trust calibration"]},
+ people:[
+  ["Hoifung Poon","Recursion","T",null],["Pranav Rajpurkar","Harvard University","T",null,"o"],["Xuanhe Zhao","MIT","T",null],
+  ["Subhabrata Mukherjee","Hippocratic AI","T",null,"o"],["Jinman Kim","University of Sydney","T",null],["Karan Singhal","OpenAI","T",null],
+  ["Harsha Nori","Microsoft AI","T",null],["Volodymyr Kuleshov","Cornell University","T",null],["Stefano Ermon","Stanford University","T",null],
+  ["Nigam Shah","Stanford University","T",null],["Enrico Coiera","Australian Institute of Health Innovation","T",null],["Liliana Laranjo","University of Sydney","T",null],
+  ["Haider Warraich","ARPA-H","T",null],["Ying Ding","UT Austin","T",null,"o"],["Takufumi Yanagisawa","Osaka University","T",null],["Yun Liu","Google","T",null],
+  ["Jiayuan Ding",null,"O"],["Junyuan Hong",null,"O"],["Joseph J. Lim",null,"O"],["Tanveer Fathima Syeda-Mahmood",null,"O"],["Ehsan Adeli",null,"O"],["Fei-Fei Li","Stanford University","O"],
+  ["Jiawei Xu",null,"O"],["Jinrui Fang",null,"O"],["Ziheng Zhang",null,"O"],["Tiange Xiang",null,"O"],["Yixin Wang",null,"O"],["Hyewon Jeong",null,"O"],
+  ["Sheng Liu",null,"O"],["Kevin Y.C. Hou",null,"O"],["Matthew Shu",null,"O"],["Kilian M. Pohl",null,"O"],["Fei Wang",null,"O"]],
+ papers:[],
+ pnote:"Oral lightning talk 7편(3+4) 슬롯이 있지만 제목·저자 미공개. 트랙별 outstanding paper 3편 예정.",
+ note:"16명 모두 talk 슬롯이 있고 제목은 미공개. 패널 2회는 '오전/오후 연사와 함께'로만 적혀 있어요. 원격 발표 불가."},
+
+{id:28, short:"RCMLR", title:"Responsible Communication of Machine Learning Research in Biomedicine (RCMLR)", date:"12/12", time:"09:00–16:45", room:"MR E5.4 & 5", url:"https://translatingmlresearch.github.io/RCMLR/", v:137503,
+ tags:{bio:["s","biomedical/clinical/policy communication · clinical deployment"], uq:["s","Novel approaches to communicating model uncertainty"], interp:["s","Explainability and interpretability methods designed for non-technical stakeholders"]},
+ people:[
+  ["Liesbeth Venema","Nature Machine Intelligence","T","A Decade of Fast Advances in AI for Science"],
+  ["Kimberlee Weatherall","University of Sydney","T","[AI policy and regulation]","p"],
+  ["Joseph Powell","Garvan Institute","T","Towards an AI Virtual Lab for Human Genetics and Disease Discovery","p"],
+  ["Natasha Latysheva","Google DeepMind","T","Capabilities and Risks of Frontier Biology Models and Agents in Scientific Hypothesis Generation","p"],
+  ["Mercy Asiedu","Google Research","T","[Responsible AI in Health]","p"],
+  ["Lyle Palmer","Adelaide University","T","Deep Learning in Medicine: Some Lessons from Epidemiology and Genomics","p"],
+  ["Fang Chen","University of Technology Sydney","T","Closing the AI Trust Gap: From Capability Claims to Measurable Assurance","p"],
+  ["Hanna Suominen","Australian National University","T","Deeply Personalised Computing Matters: Our Health in Our Hands as a Case Study on Closing the Translation Gap","p"],
+  ["Anna Banaszak","Phylo","P"],["Brittany Trang","STAT News","M"],["Mohana Basu","Nature","M"],
+  ["Siobhan Sanford","GSK AIML","O"],["Julia Meister","GSK AIML","O"],["Qiyao Wei","Cambridge University","O"],["Galvin Khara","GSK AIML","O"],
+  ["Nikhil Kurian","Adelaide University","O"],["Ben Glocker","Imperial College London","O"],["Jessica Schrouff","GSK AIML","O"]],
+ papers:[],
+ pnote:"'Poster orals'(14:00) 발표자 3명(Stephen Peng, Alyssa Unell, Saanvi Subramanian)만 나와 있고 논문 제목은 미공개.",
+ note:"대괄호 제목은 사이트에 주제 라벨로 적힌 그대로예요."},
+
+{id:25, short:"IAB", title:"Interpreting Agent Behavior (IAB): Human-Centered Interpretation for Understanding Agents, Humans, and Interaction", date:"12/12", time:"08:00–17:00", room:"C3.4–C3.5", url:"https://iab-agents.github.io/", v:137495,
+ tags:{interp:["s","Human-Centered Interpretation for Understanding Agents"], uq:["w","deciding under uncertainty (소개문)"]},
+ people:[
+  ["Armando Solar-Lezama","MIT CSAIL","T","Promoting autonomy without losing control","p"],
+  ["Diyi Yang","Stanford University","T","Agents at Work: Collaboration and Collusion","r"],
+  ["Marc-Alexandre Côté","Microsoft Research","T","TALES: Interpreting Agent Behavior Through Text Adventures","p"],
+  ["Ziang Xiao","Johns Hopkins University","T","Evaluation is Power. How can we use it well?","p"],
+  ["Eilam Shapira","Technion","T","GLEE Competition: Setup & Findings"],
+  ["Kun Zhang","CMU · MBZUAI","P"],["Bowen Baker","OpenAI","P"],["Dinh Phung","Monash University","P"],["Zhaofeng Wu","OpenAI","P"],["Gajus Kuizinas","Contra","P"],
+  ["Sophia Gao","Johns Hopkins University","M",null,"o"],["Teresa Yeo","Google DeepMind","M",null,"o"],["Jen-Tse Huang","Johns Hopkins University","M",null,"o"],
+  ["Kaiser Sun","Johns Hopkins University","O"],["Zhuoran Lu","University of Hong Kong","O"],["Daniel Khashabi","Johns Hopkins University","O"],
+  ["Boyuan Zheng","OpenAI","O"],["Katherine Van Koevering","Johns Hopkins University","O"],["Sijie Ji","Caltech","O"],
+  ["Mark Dredze","JHU (advisor)","L"],["Toby Jia-Jun Li","Notre Dame (advisor)","L"],["Weiyan Shi","Northeastern (advisor)","L"],["Fan Bai","Bloomberg (advisor)","L"],
+  ["Soufiane Hayou","JHU (advisor)","L"],["Hang Jiang","Northeastern (advisor)","L"],["Samuel Nathanson","xAI (advisor)","L"],["Wei Lu","NTU (advisor)","L"]],
+ papers:[
+  ["oral","Probing agent overeagerness in realistic settings with continuation audits","Sean Lim, Clement Neo"],
+  ["oral","Fine, I'll Do Something Else: Unsafe Shortcuts and Brittle Compliance in AI Agents","David Guzman Piedrahita, Bernhard Schölkopf, Zhijing Jin"],
+  ["oral","RLVR Makes Agents Win More, but Not Necessarily Reason Better","Wenhao Lu, Jae Hee Lee, Josua Spisak, Xufeng Zhao, Stefan Wermter"],
+  ["oral","Tokengeist: Multi-Turn Attribution Tracing in Agentic Conversations","Jessica Tang, Shraddha Barke, Sharad Agarwal"],
+  ["oral","Same Behavior, Different Feedback: Interpreting Multi-Agent Coordination Beyond Performance Metrics","Kyungyoon Jung, Donggun Lee, Hyun Seung Moon, Eunji Shin, Seon Gyeom Kim, SeongWon Hong, Juho Kim, Tak Yeon Lee"],
+  ["oral","Lessons from Team Agent: When AI ‘Teammates’ Enter the Human Ecosystem of Work","Rida Qadri, Remi Denton, Michael A. Madaio, Mahima Pushkarna, Sherry Moore, Michelle Chen Huebscher, Andrew Butcher, Ritom Sen, Hsiao-Yu Tung, Shaan K Mathur, Leslie Lai, Yimeng Liu, Edward Grefenstette, Noah Fiedel, Michael Terry"],
+  ["oral","StepShield: When, Not Whether to Intervene on Rogue Agents","Gloria Felicia, Zitha Sasindran, Jinfeng He, Michael Eniolade, Hemant Kumar B K, Milan Hussain Angati"],
+  ["oral","VerifierContractBench: Interpreting Meta-Agent Changes to Agent Evaluators","Lakshya Narula, Saurabh Tripathi, Lily Bharati Sharma, Nikhil Rao"],
+  ["spot","Reading the Mechanism, Not the Counterpart: A Deterministic Agent for GLEE","Ayush Agrawal"],
+  ["spot","Do Humans Beat Agents? A Human Perspective on the GLEE Competition","Henry Gagnier"],
+  ["spot","Rank Aware Strategic Policy Design for Language Based Economic Environments","Aayush Ghosh"],
+  ["spot","Same Policy, Different Ratings: A Deterministic GLEE Agent and the Measurement Problem It Exposed","Yosef Zoabi"],
+  ["spot","Self-Evolving Agentic Workflows via Semantic Decomposition of Complex Tasks","Zichuan Fu, JUNJIA QI, Xian Wu, Wenlin Zhang, Kaifeng Guo, Xiangyu Zhao"]],
+ pnote:"Oral 8편(09:20, 14:00 세션). Spotlight 5편은 GLEE 대회 트랙 논문이고 일정표 슬롯은 없어요.",
+ note:"사이트 본문이 비어 있어 GitHub 소스(siteData.js)에서 확인했어요. Kun Zhang은 사이트 데이터에 'speaker'로 태그돼 있지만 일정표엔 패널에만 있어요. oral 중 3편은 원격 발표."},
+
+{id:17, short:"PUDM", title:"Physical Understanding for Decision-Making: Bridging Foundation Models and Reliable Agents", date:"12/11", time:"09:00–17:00", room:"Grand Ballroom B2–B3", url:"https://sites.google.com/view/neurips-2026-workshop-pudm", v:137526,
+ tags:{causal:["s","Causal and Counterfactual Physical Reasoning (주제 축)"], uq:["w","controllability, calibration, causal validity"]},
+ people:[
+  ["Tsung-Yi Lin","NVIDIA","T","Physical AI Learns across Language, Vision, and Action"],
+  ["Tomas Pfister","Google Cloud","T","Towards a Physical AI Engineer: Lessons from Physical-Engineering's Last Exam (PLE-Bench)"],
+  ["Sergey Levine","UC Berkeley","T","How do we train foundation models to understand the physical world?","r"],
+  ["Shuang Li","Google DeepMind","T","From Learned Skills to Agentic Robots","r"],
+  ["Lu Lu","Yale University","T","Physics-informed foundation neural operators and diffusion models over function spaces","r"],
+  ["Shane Gu","Google DeepMind","T","Reasoning in Symbols, Space and Time: How Amortization, Hierarchy, Causality should drive Physical AGI"],
+  ["Shanghang Zhang","Peking University","T","Embodied Foundation Model for Physical Intelligence","p"],
+  ["Aleksander Hołyński","Columbia · Google DeepMind","T",null,"p"],
+  ["Jiajun Wu","Stanford University","T",null,"r"],
+  ["David Ha","Sakana AI","P"],["Le Song","GenBio AI · MBZUAI","P"],["Yilun Du","Harvard University","P"],
+  ["Felix Juefei-Xu","Google DeepMind","O"],["Tianyu Shi","McGill University","O"],["Shirley Rong Zou","Apple","O"],["Mengyue Yang","University of Bristol","O"],
+  ["Aaron Xuxiang Tian","Toyota","O"],["Zhenyu Zhang","OpenAI","O"],
+  ["Charles R. Qi","OpenAI (advisory)","L"],["Jim Fan","NVIDIA (advisory)","L"],["Yuke Zhu","UT Austin · NVIDIA (advisory)","L"],["Steven L. Waslander","Toronto (advisory)","L"],["Michael Rabbat","AMI Labs (advisory)","L"]],
+ papers:[
+  ["oral","SportD: How do VLMs physically strategize?","Jasin Cekinmez, Addison J. Wu, Haotian Xia, Kyumin Andrew Shim, Anay Putty, Jinglin Xiao, Zhuohan Liu, Yiheng Liu, Weining Shen"],
+  ["oral","BendTwin: Robust Dense-to-Sparse Physical Reconstruction with Bending-Aware Differentiable Spring–Mass Models","Yixiong Jing, Qi Wang, Lin Chen, Junwei Jiang, Guangming Wang, Haibing Wu, Olaf Wysocki, Wanli Ma, Brian Sheil"],
+  ["oral","FactoryBench: Evaluating Industrial Machine Understanding","Yanis Reyan Merzouki, Coral Izquierdo Muniz, Matei C. Ignuta-Ciuncanu, Marcos Gómez-Bracamonte, Riccardo Maggioni, Gian-Alessandro Lombardi, Camilla Mazzoleni, Federico Martelli, Balázs Günther, Jonas Petersen, Philipp Christian Petersen"]],
+ pnote:"Accepted 38편 중 oral 3편.",
+ note:"Levine·Shuang Li·Lu Lu·Jiajun Wu는 원격. Le Song은 이 워크샵에선 패널만."},
+
+{id:13, short:"VLM4RWD", title:"Grounded and Faithful Vision-Language Models for Real-World Deployment (VLM4RWD)", date:"12/11", time:"08:00–17:00", room:"C2.2–C2.3", url:"https://vlm4rwd.github.io/", v:137518,
+ tags:{causal:["s","Causal reasoning, causal grounding, and counterfactual reasoning in multimodal systems"], interp:["s","Interpretability and explainability of grounded multimodal reasoning"], uq:["w","calibrated uncertainty (소개문)"]},
+ people:[
+  ["Chang Xu","University of Sydney","T",null],["Elahe Arani","Wayve · TU Eindhoven","T",null,"o"],["Kashyap Chitta","KESAI","T",null],
+  ["Igor Gilitschenski","University of Toronto","T",null],["Kristen Grauman","UT Austin","T",null],["Azalia Mirhoseini","Stanford · Ricursive Intelligence","T",null],
+  ["Kaylee Burns","Waymo","T",null],["Chuchu Fan","MIT","T",null],["Manling Li","Northwestern University","T",null],
+  ["Jie Tan","Google DeepMind","T","Fireside chat"],
+  ["Mozhgan Nasr Azadani",null,"O"],["Yimu Wang",null,"O"],["Milan Ganai",null,"O"],["Jiayuan Mao",null,"O"],["William Zhi",null,"O"],["Krzysztof Czarnecki",null,"O"],["Marco Pavone","Stanford · NVIDIA","O"]],
+ papers:[
+  ["oral","PixSearch: Region-Grounded Retrieval for Knowledgeable Large Multimodal Models",null],
+  ["oral","Planning with the Views: Grounded Future-View Reasoning for Vision-Language Models",null],
+  ["oral","MindTopo: Can Foundation Models Reason in Topological Space?",null],
+  ["oral","Benchmarking Visual State Tracking in Multimodal Video Understanding",null]],
+ pnote:"Accepted 111편 중 oral 4편. 저자는 사이트에 표시되지 않아요.",
+ note:"keynote 제목은 전부 'TBD'. 일정은 tentative."},
+
+{id:21, short:"WM-PhysicalAI", title:"World Models in Physical AI", date:"12/11", time:"08:25–17:00", room:"C4.1", url:"http://www.worldmodels-physicalai.com/", v:137511,
+ tags:{causal:["w","causally faithful (평가 토픽) · Mengyue Yang talk"], uq:["w","Uncertainty, controllability, long-horizon consistency"]},
+ people:[
+  ["Gerard Pons-Moll","University of Tübingen","T","Watch Humans, Then Practise: 3D-Grounded World Models for Physical AI"],
+  ["Jan Eric Lenssen","Saarland University · MPI-INF","T","Tokenizing the 3D World"],
+  ["Mengyue Yang","University of Bristol","T","From Causal Reasoning to Physical Intelligence"],
+  ["Max Jiang","Waymo","T","Closing the policy-simulation-evaluation autonomy loop with multimodal world action models"],
+  ["Danijar Hafner","Embo","T",null],
+  ["Elahe Arani","Wayve","T","World Models: From Prediction to Action"],
+  ["Jenny Schmalfuss","NVIDIA","O"],["German Ros","NVIDIA","O"],["Despoina Paschalidou","NVIDIA","O"],["Roberto Martín-Martín","UT Austin","O"],["Jose M. Alvarez","NVIDIA","O"]],
+ papers:[],
+ pnote:"Accepted 약 30편, oral·spotlight 지정 없이 포스터 세션만.",
+ note:"14:00 'Debate / Panel' 참가자는 미공개."},
+
+{id:18, short:"Climate AI", title:"Tackling Climate Change with Machine Learning", date:"12/11", time:"08:00–17:00", room:"Cockle Bay Room 2", url:"https://www.climatechange.ai/events/neurips2026", v:137516,
+ tags:{ts:["w","accepted: Time-Series Foundation Model 등"], tab:["w","accepted: Tabular In-Context Learning, Tabular Foundation Models"], causal:["w","spotlight·accepted: Causal Machine Learning, Causal Teleconnections"], uq:["w","accepted: Uncertainty Quantification, Conformal Calibration"], interp:["w","accepted: Mechanistic Interpretability of Atmospheric Rivers"]},
+ people:[
+  ["Negin Nazarian",null,"T","AI for urban climate: from describing cities to predicting wind and heat across scales"],
+  ["Michael Bewley","Nearmap","T","Aerial Imagery and AI: Harnessing a hundred-petabyte archive to manage disasters, map cities and monitor tree canopy"],
+  ["June Lukuyu",null,"T","From Data to Decisions: Building the Foundations for AI in Africa’s Energy Planning"],
+  ["Pia Faustino",null,"P"],["Nicholas Wright",null,"P"],["Christopher Yeh",null,"P"],
+  ["Utkarsha Agwan",null,"O"],["John Duncan",null,"O"],["Kim Bente",null,"O"],["Rajanie Prabha",null,"O"],["Jonathan Richetti",null,"O"],["Chen Chen",null,"O"],
+  ["Yuanyuan Shi",null,"O"],["David Rolnick","McGill · Mila","O"],["Nadia Ahmed",null,"O"]],
+ papers:[
+  ["spot","Learning to Harness Data Center Flexibility with Adaptive Bandits for Sustainable AI","Yifu Ding, Zixi Chen, Ruicheng Ao, David Simchi-Levi, Thomas Lee Magnanti"],
+  ["spot","Integrating Open Government Data and Causal Machine Learning to Estimate Historical Responses to Four FEMA Flood-Mitigation Investments Across County Contexts","Kavya Kumar"],
+  ["spot","In-context learning of tipping points","Juan Nathaniel, Yunus Sevinchan, Kai Ueltzhöffer, Carla Roesch, Vaios Laschos, Tobias Weber, Hang Fan, Gregor Ramien, Johannes Haux, Pierre Gentine, Benjamin Herdeanu"],
+  ["spot","Monitoring Coastal Water Quality and Marine Ecosystem Change Using Satellite Remote Sensing and Machine Learning","Tedi Yankov"],
+  ["spot","Benchmarking systemic climate-policy reasoning against the En-ROADS simulator","Byambaa Bayarmandakh, Zekun Wu, Ivana Drobnjak, Maria Perez-Ortiz"],
+  ["spot","On-Orbit Demonstration of Backpropagation-Free Neural Compression for Earth Observation","Woojin Cho, Junghwan Park, Sangcheol Sim, Darongsae Kwon"],
+  ["spot","Global Solar Siting from Geospatial Embeddings","Abdullah Rehman, Quentin Paletta, Rui Song"],
+  ["spot","Xaurora: Finetuning an Atmospheric Foundation Model for Generative Weather Forecasting","Eliot Walt, Miltiadis Kofinas, Nikolaj T. Mücke, Stratis Gavves, Dim Coumou"],
+  ["spot","HybridCT: ML Accelerated Tomography for Climate Relevant 3D Cloud Observations","Linda Forster, Nicholas LaHaye, Marcin J. Kurowski, Anna Jungbluth, Bernhard Mayer, Anthony B Davis"],
+  ["spot","FASST: A Compact Stateless Atmosphere Model for Long-Term Ocean Coupling","Pratham Aggarwal, Duncan Watson-Parris, William Chapman"],
+  ["poster","Water Quality Prediction under Changing Climate: An Uncertainty Quantification Approach for River Network Graphs","Diep Ngoc Nguyen, Soroush H. Zargarbashi, Majid Niazkar, Jacopo Furlanetto, Davide Mauro Ferrario, Silvia Torresan, Andrea Critto, Aleksandar Bojchevski"],
+  ["poster","Tabular In-Context Learning for Amortized Species Distribution Modeling","Peter Saba, Rita Menhem, Chadi Helwe"],
+  ["poster","AIFS-TCSAT: Causal Forecast Corrections from Intermittent Satellite Observations","Pritthijit Nath"],
+  ["poster","Auditing Causal Teleconnections: An Identification-First Framework for Regional SST and Extreme Precipitation in ERA5","Pradyumna Sripada, Tiffany Soerianto, Nate Sheibley, Suditi Singh, Anirudh Sai Yetikuri"],
+  ["poster","Mechanistic Interpretability of Atmospheric Rivers in GraphCast","Madelyn Mathai, Timothy Higgins, Kevin Grise, Chirag Agarwal, Antonios Mamalakis"],
+  ["poster","Probabilistic Latent Diffusion for Downscaling Fire Emissions in NASA GISS Earth System Models","Hudson Miller, Mohammad Erfani, Sophie Duan, Keren Mezuman"],
+  ["poster","IN-CONTEXT LEARNING WITH TABULAR FOUNDATION MODELS FOR METHANE EMISSION CLASSIFICATION","Anju Gopinath, Prajay Vora, Stuart N. Riddick, Nikhil Krishnaswamy, Pandarasamy Arjunan, Gerald P. Duggan"],
+  ["poster","Latent Dissipative Neural ODEs for Probabilistic Projection of the Forced Climate Response","Shangshu Zhao, Trevor Harris"],
+  ["poster","Zero-Shot Forecasting of In-Situ Soil Moisture and Temperature with a Time-Series Foundation Model","Mohammad Talaei, Mohammad Goudarzi, Maille Todd, Vanessa N.L. Wong, Iadine Chades"],
+  ["poster","RainOps: Multi-Source Availability-Aware Nowcasting with Residual Probabilistic Refinement","Rafael Pablos Sarabia, Joachim Nyborg, Morten Birk, Ira Assent"],
+  ["poster","PermaCP: Depth-Conditional Conformal Calibration for Permafrost Borehole Temperature","Gauri Shirke"],
+  ["poster","From Headlines to Power Flow: Probabilistic Assessment of EV Charger Adoption Growth and Distribution-Grid Impact in Brazil","Daniel Gebbran, Kristie Kaminski Küster, Alexandre Rasi Aoki"]],
+ pnote:"Spotlight 10편. 그 아래는 제목에 인과·불확실성·conformal·태뷸러·시계열·해석 키워드가 있는 포스터만 골랐어요.",
+ note:"이 워크샵의 주제 태그는 CFP가 아니라 accepted 논문 기준이에요. 세션별 시간은 페이지에 없었어요."},
+
+{id:42, short:"NeurReps", title:"Symmetry and Geometry in Neural Representations (NeurReps)", date:"12/11", time:"08:45–17:00", room:"Hall 4", url:"https://neurreps.org/", v:137485,
+ tags:{interp:["w","the mechanistic interpretability of neural systems (biological or artificial)"], bio:["w","Representational geometry in neural data"]},
+ people:[
+  ["Kanaka Rajan","Harvard","T","Multi-Agent Reinforcement Learning for Understanding Neural Computation"],
+  ["Thomas Kipf","Google DeepMind","T","Do World Models need Objects?"],
+  ["Michael Galkin","Google DeepMind","T","Representation Learning in Graph Foundation Models"],
+  ["Smita Krishnaswamy","Yale","T","Geometry-Aware Generative Models for Cellular, Molecular and Neural Data"],
+  ["Peng (Paul) Yuan","Fudan University","T","Neuron activities steer attractors approximation during memory processing in mice"],
+  ["Phillip Isola","MIT","T","The Quest for Representational Universals"],
+  ["Aditya Nair","Nanyang Technological University","P"],["Hidenori Tanaka","NTT Research · Harvard","P"],["David Klindt","CSHL","M",null,"o"],
+  ["Louisa Cornelis","UC Santa Barbara","O"],["Francisco Acosta","UC Santa Barbara","O"],["Alison Pouplin","Bayer","O"],["Nina Miolane","UC Santa Barbara","O"],["Fatih Dinc","KITP","O"]],
+ papers:[
+  ["spot","Broken scale symmetries in undercomplete linear autoencoders","발표: Farhad Pashakhanloo"],
+  ["spot","Character Subspaces Leave No Room for Grokking","발표: Chon-Fai Kam"],
+  ["spot","EquiSolv: O(3)-Equivariant Neural Networks for Predicting Protein Solvation Free Energy Fields","발표: Masoud Ramuz"],
+  ["spot","The Computational Value of Sensory-Aligned Receptive Fields Depends on Neuronal Expressivity","발표: Agnese Adorante"],
+  ["spot","Diffusion Operator Geometry of Feedforward Representations","발표: Kanishka Reddy"],
+  ["spot","Identifiability of Deep Normalized Attention: Or, Machine Verified Proofs for Neuroalgebraic Geometry","발표: James Amarel"],
+  ["spot","Spokes, not a Ring: Testing Continuity of Representation Manifolds","발표: Diksha Gupta"],
+  ["spot","Large-Scale In Silico Analysis of Visual Property Representations Across Cortical Regions and Representational Metrics","발표: Colin Conwell"],
+  ["spot","Functionally Equivalent, Structurally Distinct Solutions in Low-Rank Recurrent Networks","발표: Yoav Ger"]],
+ pnote:"Spotlight talk 9편. 저자 목록 없이 발표자만 나와 있어요.",
+ note:"사이트 화면엔 연사 이름이 렌더링되지 않아 GitHub 소스의 일정 데이터(tentative)로 확인했어요. Galkin 이름이 소스에서 Michael/Mikhail로 섞여 있어요."},
+
+{id:23, short:"Agents-Wild", title:"Agents in the Wild: Safety, Security, and Beyond", date:"12/11", time:"08:00–17:00", room:"Hall 5", url:"https://agentwild-workshop.github.io/neurips2026/", v:137500,
+ tags:{interp:["w","Agentic interpretability and fairness"]},
+ people:[
+  ["Yoshua Bengio","Université de Montréal · LawZero · Mila","T","Non-Agentic Honest Predictors as a Building Block for Safe Agents"],
+  ["Jiawei Han","UIUC","T","Knowledge Structuring for Reasoning with Large Language Models"],
+  ["Dawn Song","UC Berkeley","T","Towards Building Safe and Secure Agentic AI"],
+  ["Qingyun Wu","AG2","T","s.space: A new kind of network for people and their agents","p"],
+  ["Zifan (Sail) Wang","Meta Superintelligence Labs","T","Measuring and Reducing Loss of Control Risks"],
+  ["Dadi Atar","ALICE","T","Lost in Compaction: Long-Horizon Attacks on Agents"],
+  ["Udari Madhushani Sehwag","Scale","T","AI Safety in 2027: What Lies Ahead?","p"],
+  ["Mohamed Elfeki","Scale","M"],["Nimrod Elias","ALICE","P"],["Jason Mancuso","Modal","P"],
+  ["Chenguang Wang",null,"O"],["Wei Wang",null,"O"],["Yuan (Emily) Xue",null,"O"],["Nicholas Crispino",null,"O"],["Tianneng Shi",null,"O"],["Vincent Siu",null,"O"],["Zhe Ye",null,"O"]],
+ papers:[
+  ["oral","Decomposing and Measuring Evaluation Awareness","발표: Changling Li"],
+  ["oral","Do AI-for-Science Agents Preserve Model Safety?","발표: Michael Yew Chuan Lee"],
+  ["oral","Why Do LLM Agents Fail to Explore New Environments? A World-Modeling Perspective","발표: Yunfei Ge"],
+  ["oral","Control OSWorld: An AI Control Environment for GUI Computer Use Agents","발표: Mikhail Terekhov"],
+  ["oral","LLMs Learn to Evade Latent Monitors from Prior Feedback Alone","발표: Hugo Lyons Keenan"]],
+ pnote:"Oral 5편(발표자만 공개, 저자 목록 없음). 포스터 약 171편은 생략.",
+ note:"Bengio talk 14:15–14:45, Jiawei Han 10:00–10:30. 원격 발표 없음(FAQ). 일정은 tentative."},
+
+{id:24, short:"EvoRobust", title:"Self-Evolving Diversity-Driven Search for Robust AI Systems (EvoRobust)", date:"12/11", time:"10:25–17:00", room:"C4.2", url:"https://liuj-2023.github.io/EvoRobust-NeurIPS2026/", v:137504,
+ tags:{},
+ people:[
+  ["Yoshua Bengio","Mila · Université de Montréal","T","Scientist AI (Tentative Title)"],
+  ["Lora Aroyo","Google DeepMind","T","Global Perspectives in AI Safety - Evaluating AI Robustness Across Languages & Cultures"],
+  ["David Wagner","UC Berkeley","T","Codify, Don't Classify — Robust AI for Cybersecurity"],
+  ["Hussein Abbass","UNSW Canberra","T","Complexity-Aware and Time-Aware Benchmarks for Testing AI Agents"],
+  ["Frank Neumann","Adelaide University","T","Diversity Optimization for Combinatorial Optimization Problems"],
+  ["Xin Yao","Lingnan University","T","Many Facets of Robustness and Diversity in AI Systems"],
+  ["Ismini Lourentzou","UIUC","T","Self-Improving Agents Through Failure Discovery and Feedback"],
+  ["Bo Han","HKBU · RIKEN","TU"],
+  ["Zhu Sun","SUTD","P"],["Zi Wang",null,"P"],["Tim Willed",null,"P"],["Nicholas Davis",null,"P"],
+  ["Jiao Liu","NTU","O"],["Haofeng Wu","NTU","O"],["Seyed Mohsen Moosavi-Dezfooli","Apple","O"],["Chaoqi Chen","Shenzhen University","O"],
+  ["Yonghong (Catherine) Huang","Google","O"],["Sergio Escalera","University of Barcelona","O"],["Yew-Soon Ong","NTU","O"]],
+ papers:[],
+ pnote:"Accepted 목록과 oral·spotlight 지정 모두 사이트에 없어요.",
+ note:"Bengio keynote 10:30–11:00, Xin Yao 15:30–16:00. Bo Han은 연사 명단에 있지만 일정 슬롯이 없어요. Zhu Sun은 연사 명단에 있지만 일정표엔 패널만."},
+
+{id:45, short:"Meta-Agents", title:"Managing Agents that Manage Agents (Meta-Agents)", date:"12/11", time:"09:00–17:00", room:"Hall 3", url:"https://meta-agents-workshop.github.io/", v:137510,
+ tags:{},
+ people:[
+  ["Graham Neubig","Carnegie Mellon University","T",null,"r"],["Chelsea Finn","Stanford University","T",null,"r"],
+  ["Darvin Yi","Scale AI","T","RSI Bench"],["Bo Li","UIUC","T",null],["Yuandong Tian","Recursive","T",null],
+  ["Jenny Zhang","Recursive Superintelligence · UBC","P"],["Chen Sun","Google DeepMind","P"],["Jess Bergs","UK AI Security Institute","P"],
+  ["Rishi Bommasani","Stanford HAI","P"],["Yi Tay","Google DeepMind","P"],
+  ["Christopher D. Manning","Stanford University","M"],
+  ["Simon Yu",null,"O"],["Dilara Soylu",null,"O"],["Derek Chong",null,"O"],["Ananjan Nandi",null,"O"],["Apurva Gandhi",null,"O"],["Jiuding Sun",null,"O"],["Zichen Liu",null,"O"],["Weiyan Shi",null,"O"],
+  ["Barrett Lattimer",null,"L"]],
+ papers:[
+  ["oral","Studying Without a Syllabus: Task-Agnostic Environment Preprocessing",null],
+  ["oral","Harness as a Language: A Minimalist Agent Framework With Maximal Expressivity",null],
+  ["oral","Competing at Every Price Point with Agentic Evolution over a Menu of LLMs",null],
+  ["oral","EAU: A Meta-Agent for Environment-Agent-User Co-evolution",null],
+  ["oral","RLVR from Within: Learning to Ask to Elicit Intrinsic Rewards for Test-Time Reasoning",null],
+  ["oral","Search Pathology Diagnosis for Automated Discovery",null]],
+ pnote:"Oral 6편, 저자·발표자 미공개.",
+ note:"Manning은 14:55 패널 'Governance of Meta-Agents' 사회와 폐회만 맡고 talk은 없어요. Neubig·Finn은 온라인."},
+
+{id:34, short:"NEmo", title:"NEmo: Neuro-Symbolic Embodied Intelligence", date:"12/11", time:"09:00–17:00", room:"MR E5.4 & 5", url:"https://nemo.semantic.review/", v:137505,
+ tags:{},
+ people:[
+  ["Luigi Palmieri","Bosch Corporate Research","T","Embodied AI in Human-shared Environments","r"],
+  ["Subbarao Kambhampati","Arizona State University","T","Reasoning Models are already Neuro-Symbolic","r"],
+  ["Pascal Bercher","Australian National University","T","What Makes a (Planning) Model Correct? Specifying, Verifying, and Repairing Models"],
+  ["Alberto Castellini","University of Verona","T","Safe and Efficient Planning and Learning for Embodied Agents: A Neuro-Symbolic Perspective"],
+  ["Elena Umili","Sapienza","O"],["Emanuele Musumeci","Sapienza","O"],["Vincenzo Suriani","Sapienza","O"],["Daniel Dobriy","WU Vienna","O"],["Anna Sofia Lippolis","University of Bologna","O"]],
+ papers:[
+  ["oral","Safe Reinforcement Learning via Probabilistic Option Shielding","Gian Luca Ascari, Isidoro Tamassia, Ying Jiao, Luc De Raedt, Giuseppe Marra"],
+  ["oral","Meta-Ctrl: Guaranteed Plan Generation by Decoupling Syntactic and Semantic Constraints","Gwen Yidou-Weng, Edward Sun, Tianyi Ma, Metin Alp Dogan, Benjie Wang, Allen Peng, Guy Van den Broeck, Yuchen Cui"],
+  ["oral","Semantic Parsing and Grounding of Assembly Instructions With Ontologies","Jona Thai, Michael Gruninger"],
+  ["oral","LLM-Symbolic PDDL Model Repair","Nader Karimi Bavandpour, Nir Lipovetzky, Pascal Bercher"],
+  ["oral","House Rules: A Benchmark for Agents under Changing Requirements","Rahul Vimalkanth, Harsh Sharma, Vedant Khandelwal, Amit Sheth"],
+  ["oral","MindTopo: Can Foundation Models Reason in Topological Space?","Yunfei Ge, ANBANG LIU, Qineng Wang, Johnalbert Garnica, Jianwen Lyu, Zihan Wang, Reuben Tan, Jianfeng Gao, Ruohan Zhang, Yining Hong, Jiajun Wu, Manling Li"],
+  ["oral","Iterative Policy Structure Refinement through Semantic Rollout Analysis","Feiyu Gavin Zhu, Qi Xu, Zhifei Deng, Zhigang Hua, Luke Simon, Jean Oh, Reid Simmons"],
+  ["oral","Discrete Actions for Naturalistic Behavior in Embodied Biomechanical Animal Models","Kaiwen Bian, Charles Y. Zhang, Yuanjia Yang, Aidan Sirbu, Eric Leonardis, Blake Aaron Richards, Bence Olveczky, Talmo Pereira"]],
+ pnote:"Oral 8편(37편 중), 1편은 온라인 발표.",
+ note:"Kambhampati keynote(11:20–12:00)는 온라인이에요."},
+
+{id:1, short:"LP4FM", title:"Linguistic Principles for Foundation Models (LP4FM)", date:"12/12", time:"09:00–17:10", room:"MR C3.3", url:"https://lp4fm.github.io/", v:137490,
+ tags:{interp:["w","Probing, Interpretability, and Emergent Linguistic Structure"], tab:["w","contributed: Representation-Robust Tabular Reasoning"]},
+ people:[
+  ["Wray Buntine","Monash University","T","Linguistic and Interpretative Capabilities of Foundation Models for Language"],
+  ["Eduard Hovy","Carnegie Mellon University","T","The Structure of Semantic Representation in Embedding Space"],
+  ["Cécile Paris","CSIRO","T","Beyond correctness: linguistic perspectives on good AI answers"],
+  ["Tal Linzen","NYU · Google Research","T","Less Superhuman Language Models"],
+  ["Roger Levy","MIT","T","Linguistic structure, probability, and language processing in humans and large language models","r"],
+  ["Jey Han Lau","University of Melbourne","T","How linguistic relationships shape representation"],
+  ["Usman Naseem","Macquarie University","T","Mechanistic-Driven AI Safety and Alignment"],
+  ["Cezary Kaliszyk","University of Melbourne","T","Whole-Book Formalization in the Age of LLMs"],
+  ["Reza Haffari","Monash · OpenStream AI","T","What Should an Instruction Make Explicit? Language and Planning in Foundation Models"],
+  ["Zhiqin Yang","HKUST","O"],["Yuhan Liu","Xiaomi","O"],["Xiuying Chen","MBZUAI","O"],["Ekaterina Vylomova","University of Melbourne","O"],
+  ["Bo Han","HKBU · RIKEN AIP","O"],["Masashi Sugiyama","RIKEN AIP · University of Tokyo","O"],["Jingwen Fu",null,"O"],["Siyuan Liu",null,"O"],["Yike Guo","HKUST (advisory)","O"]],
+ papers:[
+  ["contrib","Can AI Understand the Language of Origami?",null],
+  ["contrib","Talk Like a Molecular Graph: Chemical Representations for Large Language Models",null],
+  ["contrib","Beyond Structural Unification: A Perspective and Roadmap on Unified Multimodal Models",null],
+  ["contrib","Same Answer, Different Path: Measuring Prompt Sensitivity Beyond Task Outcomes in Small Language Models",null],
+  ["contrib","What Is a Clarification? Estimating Model-Dependent Input Ambiguity",null],
+  ["contrib","Adaptive Content-Contrastive Decoding for Representation-Robust Tabular Reasoning",null],
+  ["contrib","Representation-Aligned Auxiliary Supervision for Language Model Adaptation",null],
+  ["contrib","Triplet-Aware Sparse Higher-Order Attention for Natural Language Understanding",null],
+  ["contrib","Where Natural Language Ends in Agents: Executable Skill Composition with MetaSkill",null],
+  ["contrib","Intra-Trajectory Consistency for Reward Modeling",null],
+  ["contrib","The Assistant Persona Differs Across Languages in Activation Space",null],
+  ["contrib","Model Hypnosis: Strong control of AI via additive subliminal effects",null]],
+ pnote:"Contributed oral 12편(6분씩). 저자 목록은 사이트에 없고 발표자만 나와 있어요.",
+ note:"Roger Levy는 온라인. Masashi Sugiyama는 주최로만 이름이 있어요."},
+
+{id:11, short:"BIAlign", title:"Dynamic Alignment in Human-AI Coupled Systems (BIAlign)", date:"12/11", time:"08:00–17:00", room:"Cockle Bay Room 1", url:"https://bialign.org/", v:137502, unresolved:true,
+ tags:{},
+ people:[
+  ["Hua Shen",null,"L"],["Divy Thakkar",null,"L"],["Gordon Dai",null,"L"],["Vivek Myers",null,"L"],
+  ["Nick Haber",null,"L"],["Joan Bruna",null,"L"],["Dawn Song",null,"L"],["Yoshua Bengio",null,"L"]],
+ papers:[],
+ pnote:"Accepted 목록 확인 불가.",
+ note:"사이트는 제목만 뜨고 NeurIPS 일정은 로그인해야 보여요. 명단의 8명 역할을 확인할 수 없어요. 다른 워크샵에서 이 위치의 이름은 주최자였어요."},
+
+{id:2, short:"DiffuLM", title:"Diffusion Language Models: Foundations, Efficiency, and Reasoning (DiffuLM)", date:"12/11", time:"08:15–17:00", room:"Parkside 1", url:"https://7amin.github.io/diffulm-neurips2026/", v:137483,
+ tags:{},
+ people:[
+  ["Stefano Ermon","Stanford University","T",null],
+  ["Subham Sahoo","MBZUAI","T",null,"r"],
+  ["Arash Vahdat","NVIDIA Research","T",null,"p"],
+  ["Volodymyr Kuleshov","Cornell · Inception Labs","T",null,"p"],
+  ["Minhyuk Sung","KAIST","T",null],
+  ["Aditya Grover","UCLA · Inception","T",null,"r"],
+  ["Irina Belousova","Apple","T",null,"m"],
+  ["Louis Béthune","Apple","P"],["Pavlo Molchanov","NVIDIA Research","P",null,"o"],["Shansan Gong","HKU","P",null,"o"],
+  ["Jinjie Ni","Google DeepMind","O"],["Amin Karimi Monsefi","Apple","O"],["Yuchen Zhu","Georgia Tech","O"],["Michael Qizhe Shieh","NUS","O"],["Yizhe Zhang","Meta","O"]],
+ papers:[
+  ["oral","Outcome-Routed Distillation and Reinforcement Learning for Diffusion Language Models","Wentao Lu, Tianyu Zhu, Jesse Clark"],
+  ["oral","QWaF: Ultra-Low-Bit KV-Cache Quantization for Block-Diffusion Language Models","Junwon Lee, Jae-sun Seo, Jong Hwan Ko"],
+  ["oral","Representation-Space MMD for Few-step Continuous Diffusion Language Models","Ilya Drobyshevskiy, Maksim Semenov, Ilia Sudakov, Nikita Gushchin, Nikita Balagansky, Viacheslav Meshchaninov, Dmitry Baranchuk"],
+  ["oral","What Does a Discrete Diffusion Model Learn? One Reverse Process in Three Coordinates","Rodrigo Casado Noguerales, Bernhard Schölkopf, Thomas Hofmann, Aran Raoufi"]],
+ pnote:"Oral 4편, 포스터 58편은 생략.",
+ note:"talk 제목은 아무도 공개하지 않았어요. Sahoo·Grover는 원격."},
+
+{id:3, short:"BeNTo", title:"Beyond Next Token Prediction: Diffusion and Flow Models for Next-Generation Decoding (BeNTo)", date:"12/12", time:"09:00–16:50", room:"Hall 4", url:"https://bento-neurips.github.io/", v:137507,
+ tags:{},
+ people:[
+  ["Stefano Ermon","Stanford University · Inception","T","Constrained Decoding for Diffusion Language Models"],
+  ["Masatoshi Uehara","OpenAI","T","Paradigm Shift? Generative Biology Without Diffusion Models","p"],
+  ["Jiaxin Shi","Meta Superintelligence Labs","T",null],
+  ["Guan-Horng Liu","Meta Superintelligence Labs","T","Sampling with Schrödinger Bridge: Adjoint-Matching Perspective and Discrete Extension"],
+  ["Arash Vahdat","NVIDIA Research","T","Large Continuous Diffusion Language Models"],
+  ["Volodymyr Kuleshov","Cornell Tech · Inception","T","How to Build a Modern Diffusion Language Model"],
+  ["Pavlo Molchanov","NVIDIA","P"],["Carles Domingo-Enrich","Microsoft","P"],
+  ["Minhyuk Sung","KAIST","O"],["Jaihoon Kim","KAIST","O"],["Molei Tao","Georgia Tech","O"],["Pranam Chatterjee","UPenn","O"],["Sophia Tang","UPenn","O"],["Nolan Dey","Cerebras","O"],["Subham Sekhar Sahoo","MBZUAI","O"]],
+ papers:[
+  ["oral","GRAS: Guided Reduced-Variance Proposals and Adaptive Selection for Training-Free Reward Alignment in Discrete Diffusion","Kwanyoung Kim"],
+  ["oral","Loopholing All the Way: Continuous Looping with Discrete Diffusion Models","Adrien Deschenaux, Nadezhda Ilieva, Justin Deschenaux, Manuel Madeira, Dorina Thanou, Aurelien Lucchi, Antonio Orvieto, Caglar Gulcehre, Pascal Frossard"],
+  ["oral","Support Before Frequency in Discrete Diffusion","Adrian Müller, Antoine Gonon, Zebang Shen, Ya-Ping Hsieh, Niao He"],
+  ["oral","SOL: Measuring Gaps between Text Distributions by Double Sliced Wasserstein Metrics","Gregor Kornhardt, Moritz Piening, Jannis Chemseddine, Gabriele Steidl"]],
+ pnote:"Oral 4편. 소개문엔 contributed oral 6편이라 되어 있어 맞지 않아요.",
+ note:"일정은 tentative."}
+];
+
+const NOTABLE = [
+ {n:"Caroline Uhler", cat:["causal"], w:["개입 데이터 기반 인과구조 학습 IGSP (NeurIPS 2017)","faithfulness 가정의 기하학 (Ann. Stat. 2013)","인과 네트워크로 SARS-CoV-2 약물 재창출 (Nat. Commun. 2021)"]},
+ {n:"Pradeep Ravikumar", cat:["causal","master"], w:["NOTEARS: 연속 최적화로 인과 DAG 학습 (NeurIPS 2018)","Sparse Additive Models (JRSS-B 2009)","ℓ1 기반 고차원 Ising 모델 선택 (Ann. Stat. 2010)","Representer Point Selection (NeurIPS 2018)","설명의 (in)fidelity·sensitivity (NeurIPS 2019)"]},
+ {n:"Chandler Squires", cat:["causal"], w:["Linear Causal Disentanglement via Interventions (ICML 2023)","soft intervention에서의 causal disentanglement (NeurIPS 2023)","directed clique tree 기반 active structure learning (NeurIPS 2020)"]},
+ {n:"Francesco Montagna", cat:["causal"], w:["NoGAM: score matching 기반 인과발견 (CLeaR 2023)","가정 위반 시 score matching의 robustness (NeurIPS 2023)","AdaScore: 잠재변수까지 확장 (CLeaR 2025)"]},
+ {n:"Mengyue Yang", cat:["causal"], w:["CausalVAE: VAE 안의 SCM 층 (CVPR 2021)","PNS 기반 invariant learning (NeurIPS 2023)"]},
+ {n:"Patrick Schwab", cat:["causal"], w:["CXPlain: 인과적 feature importance와 불확실성 (NeurIPS 2019)","Perfect Match: counterfactual 표현 학습 (2018)","DRNet: 개인별 dose-response 추정 (AAAI 2020)"]},
+ {n:"Kun Zhang", cat:["causal"], w:["Post-nonlinear causal model 식별성 (UAI 2009)","KCI-test: 커널 조건부 독립성 검정 (UAI 2011)","CD-NOD: 이질·비정상 데이터 인과발견 (JMLR 2020)","causal-learn 라이브러리"]},
+ {n:"Bernhard Schölkopf", cat:["causal","master"], w:["『Learning with Kernels』·SVM, Kernel PCA (1998)","『Elements of Causal Inference』 (2017)","Toward Causal Representation Learning (Proc. IEEE 2021)"]},
+ {n:"Dhanya Sridhar", cat:["causal"], w:["텍스트 임베딩을 인과추론에 맞게 조정 (UAI 2020)"]},
+ {n:"Bin Yu", cat:["master"], w:["Lasso model selection consistency (JMLR 2006)","L2Boosting (JASA 2003)","PCS / veridical data science (PNAS 2020)","iterative Random Forest (PNAS 2018)","interpretable ML 정의 논문 (PNAS 2019)"]},
+ {n:"Yoshua Bengio", cat:["master"], w:["신경망 언어모델 (JMLR 2003)","Bahdanau attention (ICLR 2015)","GAN 공저 (2014)","GFlowNets (NeurIPS 2021)","2018 튜링상"]},
+ {n:"Michael W. Mahoney", cat:["master"], w:["Randomized NLA: CUR 분해, leverage score","heavy-tailed self-regularization·WeightWatcher (JMLR 2021)","PyHessian (2020)"]},
+ {n:"Jiawei Han", cat:["master"], w:["『Data Mining: Concepts and Techniques』","FP-growth (SIGMOD 2000)","PrefixSpan","PathSim (VLDB 2011)"]},
+ {n:"Christopher D. Manning", cat:["master"], w:["GloVe (2014)","Stanford CoreNLP","『Foundations of Statistical NLP』","ELECTRA·DPO 공저"]},
+ {n:"Wray Buntine", cat:["master"], w:["plate notation 도입 (JAIR 1994)","Bayesian network 학습 초기 연구","nonparametric topic model"]},
+ {n:"Eduard Hovy", cat:["master"], w:["OntoNotes","Hierarchical Attention Network (NAACL 2016)","BiLSTM-CNN-CRF (ACL 2016)","Lin & Hovy 2003 (ROUGE의 전신)"]},
+ {n:"Xin Yao", cat:["master"], w:["Fast Evolutionary Programming (IEEE TEC 1999)","Evolving Artificial Neural Networks (Proc. IEEE 1999)","negative correlation learning"]},
+ {n:"Subbarao Kambhampati", cat:["master"], w:["고전 AI planning 대가, 전 AAAI 회장","PlanBench (NeurIPS 2023)","LLMs Can't Plan… LLM-Modulo (ICML 2024)"]},
+ {n:"Le Song", cat:["master"], w:["분포의 kernel embedding","HSIC 기반 feature selection (BAHSIC)","structure2vec (ICML 2016)","단백질 LM xTrimoPGLM"]},
+ {n:"Sergey Levine", cat:["master"], w:["end-to-end visuomotor policy (JMLR 2016)","SAC (2018)","CQL (2020)"]},
+ {n:"Stefano Ermon", cat:["master"], w:["GAIL (2016)","NCSN·Score SDE (2019, 2021)","DDIM (2021)","SEDD (ICML 2024 best paper)"]},
+ {n:"Masashi Sugiyama", cat:["master"], w:["covariate shift 하의 importance weighting","density ratio estimation (KLIEP, uLSIF)","nnPU learning (NeurIPS 2017)"]},
+ {n:"Max Welling", cat:["master"], w:["VAE (ICLR 2014)","GCN (ICLR 2017)","SGLD (ICML 2011)"]},
+ {n:"Luc De Raedt", cat:["master"], w:["ProbLog 확률 논리 프로그래밍","inductive logic programming"]},
+ {n:"José Miguel Hernández-Lobato", cat:["master"], w:["Probabilistic Backpropagation (ICML 2015)","Predictive Entropy Search (NeurIPS 2014)"]},
+ {n:"Anima Anandkumar", cat:["master"], w:["잠재변수 모델의 tensor decomposition (JMLR 2014)","Fourier Neural Operator (ICLR 2021)"]},
+ {n:"Hal Daumé III", cat:["master"], w:["SEARN (MLJ 2009)","Frustratingly Easy Domain Adaptation (ACL 2007)"]},
+ {n:"Fei-Fei Li", cat:["master"], w:["ImageNet (CVPR 2009)"]},
+ {n:"Michael Bronstein", cat:["master"], w:["Geometric Deep Learning (IEEE SPM 2017, 2021)"]},
+ {n:"Pascal Van Hentenryck", cat:["master"], w:["제약 프로그래밍(OPL)·최적화·OR"]},
+ {n:"Su-In Lee", cat:["key"], w:["SHAP (Lundberg & Lee, NeurIPS 2017)","TreeSHAP (Nat. Mach. Intell. 2020)"]},
+ {n:"Anshul Kundaje", cat:["key"], w:["DeepLIFT (ICML 2017), DeepSHAP의 기반","BPNet (Nat. Genet. 2021)","TF-MoDISco"]},
+ {n:"Barbara Engelhardt", cat:["key"], w:["유전체용 Bayesian sparse factor analysis (PLoS Genet. 2010)","GTEx eQTL 분석"]},
+ {n:"Been Kim", cat:["key"], w:["TCAV (ICML 2018)","Sanity Checks for Saliency Maps (NeurIPS 2018)","Towards a Rigorous Science of Interpretable ML (2017)"]},
+ {n:"Surya Ganguli", cat:["key"], w:["deep linear network 학습 동역학 (ICLR 2014)","diffusion model 원조 논문 공저 (ICML 2015)","Beyond Neural Scaling Laws (NeurIPS 2022)"]},
+ {n:"Peter Koo", cat:["key"], w:["exponential activation으로 유전체 motif 표현 해석 (Nat. Mach. Intell. 2021)"]},
+ {n:"Hoifung Poon", cat:["key"], w:["PubMedBERT","BiomedCLIP","LLaVA-Med (NeurIPS 2023)","Prov-GigaPath (Nature 2024)"]},
+ {n:"Mona Singh", cat:["key"], w:["단백질 상호작용 네트워크·단백질 기능 예측"]},
+ {n:"Marinka Zitnik", cat:["key"], w:["Decagon (2018)","TDC (NeurIPS 2021)","TxGNN (Nat. Med. 2024)","Raindrop (ICLR 2022)","TF-C (NeurIPS 2022)"]},
+ {n:"Abdul Fatir Ansari", cat:["key"], w:["Chronos 시계열 FM (TMLR 2024)"]},
+ {n:"Rose Yu", cat:["key"], w:["DCRNN (ICLR 2018)","physics-guided 시공간 예측"]},
+ {n:"William Gilpin", cat:["key"], w:["dysts 카오스계 시계열 벤치마크 (NeurIPS 2021)"]},
+ {n:"Aviv Regev", cat:["key"], w:["Human Cell Atlas 공동 창립, single-cell 유전체학"]}
+];
+
+const TOPICS = [
+ {k:"causal",label:"인과"},{k:"bio",label:"바이오"},{k:"tab",label:"태뷸러"},
+ {k:"interp",label:"Interpretability"},{k:"uq",label:"Uncertainty"},{k:"ts",label:"시계열"}];
+const TOPIC_LABEL = Object.fromEntries(TOPICS.map(t=>[t.k,t.label]));
+const ROLE = {T:"Talk",TU:"Talk 미확인",P:"패널만",M:"사회만",O:"주최",L:"명단에만",A:"논문 저자"};
+const CAT = {causal:"인과",master:"ML 대가",key:"주제 핵심"};
+const PTYPE = {oral:"Oral",spot:"Spotlight",contrib:"Contrib.",poster:"Poster"};
+const FLAG = {p:"패널 겸임",m:"패널 사회 겸임",r:"원격",l:"라이트닝 talk",o:"주최 겸임"};
+
+const NOT = new Map(NOTABLE.map(x=>[x.n,x]));
+const WMAP = new Map(W.map(w=>[w.id,w]));
+const vurl = w => "https://neurips.cc/virtual/2026/workshop/" + w.v;
+const esc = s => String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+// Where each notable person appears, and in what role.
+for (const p of NOTABLE){
+  p.apps = [];
+  for (const w of W){
+    for (const x of w.people){ if (x[0]===p.n) p.apps.push({id:w.id, role:x[2]}); }
+    if (!p.apps.some(a=>a.id===w.id) && w.papers.some(pp=>pp[2] && pp[2].includes(p.n))) p.apps.push({id:w.id, role:"A"});
+  }
+  p.hasTalk = p.apps.some(a=>a.role==="T");
+}
+const isStarTalk = x => x[2]==="T" && NOT.has(x[0]) && NOT.get(x[0]).cat.some(c=>c==="causal"||c==="master");
+for (const w of W){
+  w.talks = w.people.filter(x=>x[2]==="T");
+  w.star = w.people.some(isStarTalk);
+  const strong = Object.values(w.tags).filter(t=>t[0]==="s").length;
+  const weak = Object.values(w.tags).length - strong;
+  w.score = strong*3 + weak + w.people.filter(isStarTalk).length*2;
+  w.hay = [w.title,w.short,w.room,
+    ...w.people.map(x=>x[0]+" "+(x[1]||"")+" "+(x[3]||"")),
+    ...w.papers.map(p=>p[1]+" "+(p[2]||""))].join(" ").toLowerCase();
+}
+
+const S = {tab:"ws", topics:new Set(), mode:"or", strict:false, star:false, date:"all", q:"", open:new Set(), pcat:new Set(), ptalk:false, pq:""};
+
+function tagChips(w){
+  return TOPICS.filter(t=>w.tags[t.k]).map(t=>{
+    const [s] = w.tags[t.k];
+    return `<span class="tag k-${t.k}${s==="w"?" w":""}" title="${s==="s"?"CFP 명시":"부분 언급"}">${esc(t.label)}</span>`;
+  }).join("");
+}
+function hl(str){
+  let out = esc(str);
+  for (const n of NOT.keys()){ const e = esc(n); if (out.includes(e)) out = out.split(e).join(`<b>${e}</b>`); }
+  return out;
+}
+function matches(w){
+  if (S.date!=="all" && w.date!==S.date) return false;
+  if (S.star && !w.star) return false;
+  if (S.topics.size){
+    const has = k => w.tags[k] && (!S.strict || w.tags[k][0]==="s");
+    const ks = [...S.topics];
+    if (S.mode==="or" ? !ks.some(has) : !ks.every(has)) return false;
+  }
+  if (S.q){ const terms = S.q.toLowerCase().split(/\s+/).filter(Boolean); if (!terms.every(t=>w.hay.includes(t))) return false; }
+  return true;
+}
+function preview(w){
+  const stars = w.talks.filter(isStarTalk).map(x=>x[0]);
+  const keys = w.talks.filter(x=>!isStarTalk(x) && NOT.has(x[0])).map(x=>x[0]);
+  const rest = w.talks.filter(x=>!NOT.has(x[0])).map(x=>x[0]);
+  const shown = [...stars.map(n=>`<b>${esc(n)}</b>`), ...keys.map(n=>`<b>${esc(n)}</b>`), ...rest.map(esc)];
+  const lim = 6;
+  let s = shown.length ? "Talk: " + shown.slice(0,lim).join(", ") + (shown.length>lim?` 외 ${shown.length-lim}명`:"") : "Talk 연사 확인 불가";
+  const np = w.papers.filter(p=>p[0]!=="poster").length;
+  const panel = w.people.filter(x=>x[2]==="P"||x[2]==="M").length;
+  s += `<span class="cnt">· talk ${w.talks.length} · 패널/사회 ${panel} · 논문 ${np}</span>`;
+  return s;
+}
+function renderList(){
+  const list = document.getElementById("list");
+  const shown = W.filter(matches);
+  document.getElementById("count").textContent = `${shown.length}개 워크샵`;
+  if (!shown.length){ list.innerHTML = `<p class="empty">조건에 맞는 워크샵이 없어요. 주제 조건을 '하나라도'로 바꾸거나 필터를 초기화해 보세요.</p>`; return; }
+  const days = [["12/11","12월 11일","금요일"],["12/12","12월 12일","토요일"]];
+  list.innerHTML = days.map(([d,label,dow])=>{
+    const ws = shown.filter(w=>w.date===d).sort((a,b)=>b.score-a.score);
+    if (!ws.length) return "";
+    return `<section class="day"><h2>${label}<span>${dow} · ${ws.length}개</span></h2>${ws.map(rowHTML).join("")}</section>`;
+  }).join("");
+}
+function rowHTML(w){
+  const open = S.open.has(w.id);
+  const flags = (w.unverified?`<span class="flagnote">미검증 데이터</span>`:"") + (w.unresolved?`<span class="flagnote">역할 미확인</span>`:"");
+  return `<article class="ws" id="ws-${w.id}">
+   <button class="ws-head" data-act="toggle" data-id="${w.id}" aria-expanded="${open}" aria-controls="d-${w.id}">
+    <div class="meta"><span class="time">${esc(w.time)}</span><span>${esc(w.room)}</span></div>
+    <div class="main">
+      <div class="ws-title">${esc(w.title)}<span class="ws-short">${esc(w.short)}</span></div>
+      <div class="tags">${tagChips(w)}${flags}</div>
+      <div class="preview">${preview(w)}</div>
+    </div>
+    <span class="caret" aria-hidden="true">›</span>
+   </button>
+   <div class="ws-detail" id="d-${w.id}" ${open?"":"hidden"}>${open?detailHTML(w):""}</div>
+  </article>`;
+}
+function flagsHTML(f){ return (f||"").split("").filter(c=>FLAG[c]).map(c=>`<span class="fl${c==="r"?" remote":""}">${FLAG[c]}</span>`).join(""); }
+function worksHTML(name){
+  const p = NOT.get(name); if (!p) return "";
+  return `<div class="p-works">${p.cat.map(c=>`<span class="catpill ${c}">${CAT[c]}</span>`).join("")}${p.w.map(esc).join(" · ")}</div>`;
+}
+function personHTML(x){
+  const [n,aff,role,title,f] = x;
+  const star = NOT.has(n);
+  const t = role==="T" ? (title?`<div class="p-title">${esc(title)}</div>`:`<div class="p-title none">talk 제목 미공개</div>`) : "";
+  return `<li class="person"><div class="p-head"><span class="rb ${role}">${ROLE[role]}</span><span class="p-name${star?" star":""}">${esc(n)}</span>${aff?`<span class="p-aff">${esc(aff)}</span>`:""}${flagsHTML(f)}</div>${t}${worksHTML(n)}</li>`;
+}
+function detailHTML(w){
+  const by = r => w.people.filter(x=>x[2]===r);
+  const T = by("T"), TU = by("TU"), PM = w.people.filter(x=>x[2]==="P"||x[2]==="M"), OL = w.people.filter(x=>x[2]==="O"||x[2]==="L");
+  let h = "";
+  if (w.unverified || w.unresolved) h += `<div class="warn">${esc(w.note)}</div>`;
+  h += `<div class="sec"><h3>Talk 연사 · ${T.length}</h3>${T.length?`<ul class="plist">${T.map(personHTML).join("")}</ul>`:`<p class="inline">일정표에서 확인된 talk 연사가 없어요.</p>`}</div>`;
+  if (TU.length) h += `<div class="sec"><h3>Talk 미확인 · ${TU.length}</h3><ul class="plist">${TU.map(personHTML).join("")}</ul></div>`;
+  if (PM.length) h += `<div class="sec"><h3>패널·사회 (발표 없음) · ${PM.length}</h3><ul class="plist">${PM.map(personHTML).join("")}</ul></div>`;
+  if (OL.length){
+    const starOL = OL.filter(x=>NOT.has(x[0]));
+    h += `<div class="sec"><h3>주최·명단 (발표 없음) · ${OL.length}</h3>`;
+    if (starOL.length) h += `<ul class="plist" style="margin-bottom:10px">${starOL.map(personHTML).join("")}</ul>`;
+    const rest = OL.filter(x=>!NOT.has(x[0]));
+    if (rest.length) h += `<p class="inline">${rest.map(x=>esc(x[0]) + (x[2]==="L"?" (명단에만)":"")).join(", ")}</p>`;
+    h += `</div>`;
+  }
+  const authorsOnly = NOTABLE.filter(p=>p.apps.some(a=>a.id===w.id && a.role==="A"));
+  if (authorsOnly.length){
+    h += `<div class="sec"><h3>논문 저자로만 등장 (발표 아님)</h3><ul class="plist">`;
+    for (const p of authorsOnly){
+      const titles = w.papers.filter(pp=>pp[2]&&pp[2].includes(p.n)).map(pp=>`${PTYPE[pp[0]]} 「${esc(pp[1])}」`).join(", ");
+      h += `<li class="person"><div class="p-head"><span class="rb A">논문 저자</span><span class="p-name star">${esc(p.n)}</span></div><div class="p-title">${titles} 공저자</div>${worksHTML(p.n)}</li>`;
+    }
+    h += `</ul></div>`;
+  }
+  const main = w.papers.filter(p=>p[0]!=="poster"), post = w.papers.filter(p=>p[0]==="poster");
+  h += `<div class="sec"><h3>Oral · Spotlight 논문 · ${main.length}</h3>`;
+  if (main.length) h += `<ol class="papers">${main.map(paperHTML).join("")}</ol>`;
+  if (w.pnote) h += `<p class="inline" style="margin-top:${main.length?8:0}px">${esc(w.pnote)}</p>`;
+  if (post.length) h += `<p class="subh">관심 키워드가 들어간 포스터 · ${post.length}</p><ol class="papers">${post.map(paperHTML).join("")}</ol>`;
+  h += `</div>`;
+  const tks = TOPICS.filter(t=>w.tags[t.k]);
+  if (tks.length) h += `<div class="sec"><h3>주제 근거</h3><ul class="evid">${tks.map(t=>{const [s,q]=w.tags[t.k];return `<li><span class="tag k-${t.k}${s==="w"?" w":""}">${esc(t.label)}</span><span class="fl">${s==="s"?"CFP 명시":"부분 언급"}</span><span class="q">${esc(q)}</span></li>`;}).join("")}</ul></div>`;
+  if (w.note && !(w.unverified||w.unresolved)) h += `<div class="sec"><h3>메모</h3><p class="inline">${esc(w.note)}</p></div>`;
+  h += `<div class="sec links"><a href="${esc(w.url)}" target="_blank" rel="noopener">워크샵 사이트 ↗</a><a href="${vurl(w)}" target="_blank" rel="noopener">NeurIPS 페이지 ↗</a></div>`;
+  return h;
+}
+function paperHTML(p){
+  const [t,title,a] = p;
+  return `<li class="paper"><span class="ptype ${t}">${PTYPE[t]}</span><span class="ptitle">${esc(title)}</span>${a?`<span class="pauth">${hl(a)}</span>`:`<span class="pauth none">저자 미공개</span>`}</li>`;
+}
+
+function renderPeople(){
+  const grid = document.getElementById("pgrid");
+  const order = {causal:0,master:1,key:2};
+  let ps = NOTABLE.filter(p=>p.apps.length);
+  if (S.pcat.size) ps = ps.filter(p=>p.cat.some(c=>S.pcat.has(c)));
+  if (S.ptalk) ps = ps.filter(p=>p.hasTalk);
+  if (S.pq){ const q=S.pq.toLowerCase(); ps = ps.filter(p=>(p.n+" "+p.w.join(" ")).toLowerCase().includes(q)); }
+  ps.sort((a,b)=> (order[a.cat[0]]-order[b.cat[0]]) || (b.hasTalk-a.hasTalk) || a.n.localeCompare(b.n));
+  document.getElementById("pcount").textContent = `${ps.length}명`;
+  if (!ps.length){ grid.innerHTML = `<p class="empty">조건에 맞는 인물이 없어요.</p>`; return; }
+  const rank = {T:0,TU:1,P:2,M:3,A:4,O:5,L:6};
+  grid.innerHTML = ps.map(p=>{
+    const apps = [...p.apps].sort((a,b)=>rank[a.role]-rank[b.role]).map(a=>{
+      const w = WMAP.get(a.id);
+      return `<button class="app" data-act="jump" data-id="${w.id}" title="${esc(w.title)}"><span class="rb ${a.role}">${ROLE[a.role]}</span>${esc(w.short)}<span class="d">${w.date}</span></button>`;
+    }).join("");
+    return `<article class="pcard${p.hasTalk?"":" quiet"}"><h4>${esc(p.n)}${p.cat.map(c=>`<span class="catpill ${c}">${CAT[c]}</span>`).join("")}</h4>
+      ${p.hasTalk?"":`<div class="quietnote">이번 시드니 워크샵에선 talk 없음</div>`}
+      <div class="apps">${apps}</div>
+      <ul class="works">${p.w.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></article>`;
+  }).join("");
+}
+
+function renderStats(){
+  const talks = W.reduce((s,w)=>s+w.talks.length,0);
+  const papers = W.reduce((s,w)=>s+w.papers.filter(p=>p[0]!=="poster").length,0);
+  const d1 = W.filter(w=>w.date==="12/11").length;
+  document.getElementById("stats").innerHTML =
+    `<span><b>${W.length}</b>개 워크샵 (12/11 ${d1} · 12/12 ${W.length-d1})</span><span>talk 슬롯 확인 <b>${talks}</b>건</span><span>oral·spotlight·contributed <b>${papers}</b>편</span>`;
+  document.getElementById("n-ws").textContent = W.length;
+  document.getElementById("n-people").textContent = NOTABLE.filter(p=>p.apps.length).length;
+}
+function setPressed(sel, fn){ document.querySelectorAll(sel).forEach(b=>b.setAttribute("aria-pressed", String(fn(b)))); }
+function syncControls(){
+  setPressed('[data-act="topic"]', b=>S.topics.has(b.dataset.k));
+  setPressed('[data-act="mode"]', b=>b.dataset.v===S.mode);
+  setPressed('[data-act="date"]', b=>b.dataset.v===S.date);
+  setPressed('[data-act="star"]', ()=>S.star);
+  setPressed('[data-act="pcat"]', b=>S.pcat.has(b.dataset.k));
+  document.getElementById("strict").checked = S.strict;
+  document.getElementById("q").value = S.q;
+}
+function showTab(t){
+  S.tab = t;
+  document.getElementById("view-ws").hidden = t!=="ws";
+  document.getElementById("view-people").hidden = t!=="people";
+  document.getElementById("tab-ws").setAttribute("aria-selected", String(t==="ws"));
+  document.getElementById("tab-people").setAttribute("aria-selected", String(t==="people"));
+  try { localStorage.setItem("syd-tab", t); } catch(e){}
+}
+
+document.getElementById("topicRow").insertAdjacentHTML("beforeend",
+  TOPICS.map(t=>`<button class="chip k-${t.k}" data-act="topic" data-k="${t.k}" aria-pressed="false"><span class="dot"></span>${esc(t.label)}</button>`).join(""));
+document.getElementById("pcatRow").insertAdjacentHTML("beforeend",
+  [["causal","인과","k-causal"],["master","ML 대가","k-star"],["key","주제 핵심",""]].map(([k,l,c])=>`<button class="chip ${c}" data-act="pcat" data-k="${k}" aria-pressed="false"><span class="dot"></span>${l}</button>`).join(""));
+
+document.addEventListener("click", e=>{
+  const b = e.target.closest("[data-act]"); if (!b) return;
+  const a = b.dataset.act;
+  if (a==="toggle"){
+    const id = +b.dataset.id, w = WMAP.get(id), d = document.getElementById("d-"+id);
+    if (S.open.has(id)){ S.open.delete(id); d.hidden = true; b.setAttribute("aria-expanded","false"); }
+    else { S.open.add(id); d.innerHTML = detailHTML(w); d.hidden = false; b.setAttribute("aria-expanded","true"); }
+    return;
+  }
+  if (a==="topic"){ const k=b.dataset.k; S.topics.has(k)?S.topics.delete(k):S.topics.add(k); }
+  else if (a==="mode") S.mode = b.dataset.v;
+  else if (a==="date") S.date = b.dataset.v;
+  else if (a==="star") S.star = !S.star;
+  else if (a==="reset"){ S.topics.clear(); S.mode="or"; S.strict=false; S.star=false; S.date="all"; S.q=""; }
+  else if (a==="pcat"){ const k=b.dataset.k; S.pcat.has(k)?S.pcat.delete(k):S.pcat.add(k); syncControls(); renderPeople(); return; }
+  else if (a==="tab"){ showTab(b.dataset.tab); return; }
+  else if (a==="jump"){
+    const id = +b.dataset.id;
+    S.topics.clear(); S.star=false; S.date="all"; S.q=""; S.open.add(id);
+    showTab("ws"); syncControls(); renderList();
+    const el = document.getElementById("ws-"+id);
+    if (el) el.scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block:"start"});
+    return;
+  }
+  syncControls(); renderList();
+});
+document.getElementById("strict").addEventListener("change", e=>{ S.strict = e.target.checked; renderList(); });
+document.getElementById("q").addEventListener("input", e=>{ S.q = e.target.value.trim(); renderList(); });
+document.getElementById("ptalk").addEventListener("change", e=>{ S.ptalk = e.target.checked; renderPeople(); });
+document.getElementById("pq").addEventListener("input", e=>{ S.pq = e.target.value.trim(); renderPeople(); });
+
+S.open.add(40);
+renderStats(); syncControls(); renderList(); renderPeople();
+try { const t = localStorage.getItem("syd-tab"); if (t==="people") showTab("people"); } catch(e){}
+</script>
+
+</body></html>
